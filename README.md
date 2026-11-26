@@ -13,3 +13,5 @@ Keep app-ads.txt and Google verification at root. Verify every URL is public and
 
 ## Release privacy checklist
 Verify production SDKs and Firebase/AdMob settings including retention, sharing, consent and audience. Update Play Data safety, in-app privacy link, Android UMP and analytics consent where required, and iOS privacy declarations. Review policy against actual settings before each release.
+
+The repository contains a `.nojekyll` marker and a permissive `robots.txt`. The publisher record and existing Google verification file are intentionally preserved.
