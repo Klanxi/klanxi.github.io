@@ -19,3 +19,8 @@
 - Replaced shared speech/animal cancellation with independently managed sound, voice, effects and music channels.
 - Added distinct pet profiles, action sounds, room music, automatic ducking, persistent volume sliders, local speech availability and voice test. Added media error fallback, stale async guards, leave/room/background cleanup, disabled speaker indicator, stricter malformed-save numeric handling. No autoplay before gesture; music opt-in.
 - Added offline speech generator and loader; 297 locally generated synthetic clips validated in Chromium, provided separately as ZIP (not committed to branch). No professional recordings. Added audio regression test.
+
+## Next Core — Stage 4
+- Fixed failed-speech watchdog cleanup and speech mute/re-enable, invalid audio IDs, repeat bath reward, wet/foamy sleep, running faucet on room exit, and success effects on denied actions.
+- Added five grouped room catalogs (58 mapped tool slots plus matching game), item-specific food, recipe/cup sequencing, bath water level, per-pet bed colors, story, shared garden progression, shape matching and free drawing. Added mouth-anchored food effects and drag-point care particles, 27 extra procedural effects, 37 new localized phrase variants. Old voice pack now reported as partial; generator supports all 70 variants.
+- Actual Chromium regression found reduced size on 320x568 (118 px), corrected to 188 px. Compact header and tray preserve accessibility. Still draft, not full fidelity to 0.8 or master specification.
