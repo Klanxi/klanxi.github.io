@@ -24,13 +24,12 @@ globalThis.PlushRig={create:function createRig(env=globalThis){
  function bounds(region,w,h){const [cx,cy,rx,ry]=region;const x=Math.max(0,Math.floor(cx-rx*1.25)),y=Math.max(0,Math.floor(cy-ry*1.25)),right=Math.min(w,Math.ceil(cx+rx*1.25)),bottom=Math.min(h,Math.ceil(cy+ry*1.25));return {x,y,w:right-x,h:bottom-y}}
  // Render a local feathered patch from the real photo. No painted-on pupils
  // or replacement cartoon mouth. Closed-eye appearance is an approximation.
- function patch(img,region,mode,doc){
+ function patch(img,region,mode,doc,pixels){
   const w=img.naturalWidth,h=img.naturalHeight,b=bounds(region,w,h),[cx,cy,rx,ry]=region;
   if(b.w<2||b.h<2)return null;
   const canvas=doc.createElement("canvas");canvas.width=b.w;canvas.height=b.h;
   const ctx=canvas.getContext("2d");if(!ctx)return null;
-  const source=doc.createElement("canvas");source.width=w;source.height=h;const src=source.getContext("2d",{willReadFrequently:true});if(!src)return null;
-  src.drawImage(img,0,0,w,h);const data=src.getImageData(0,0,w,h).data,out=ctx.createImageData(b.w,b.h);
+  const data=pixels||texture(img,doc);if(!data)return null;const out=ctx.createImageData(b.w,b.h);
   for(let y=0;y<b.h;y++)for(let x=0;x<b.w;x++){
    const gx=b.x+x,gy=b.y+y,u=(gx-cx)/rx,v=(gy-cy)/ry,d=Math.hypot(u,v);if(d>=1.23)continue;
    const alpha=Math.max(0,Math.min(1,(1.23-d)/.26)),weight=Math.max(0,1-d*d/1.51);
@@ -50,7 +49,8 @@ globalThis.PlushRig={create:function createRig(env=globalThis){
   Object.assign(canvas.style,{left:b.x/w*100+"%",top:b.y/h*100+"%",width:b.w/w*100+"%",height:b.h/h*100+"%"});
   return canvas;
  }
- function detach(i){const e=entries.get(i);if(!e)return;entries.delete(i);e.img.removeEventListener("load",e.load);e.layer.remove();if(talker===i)talker=null}
+ function texture(img,doc){const source=doc.createElement("canvas");source.width=img.naturalWidth;source.height=img.naturalHeight;const src=source.getContext("2d",{willReadFrequently:true});if(!src)return null;src.drawImage(img,0,0);return src.getImageData(0,0,source.width,source.height).data}
+ function detach(i){const e=entries.get(i);if(!e)return;entries.delete(i);e.img.removeEventListener("load",e.load);e.layer.remove()}
  function attach(card,i){
   if(!valid(i)||!card)return false;const sprite=card.querySelector(".sprite"),img=sprite?.querySelector(".original");if(!sprite||!img)return false;
   if(entries.get(i)?.card===card)return true;detach(i);
@@ -60,7 +60,7 @@ globalThis.PlushRig={create:function createRig(env=globalThis){
   const e={card,img,layer,awake:true,load:null,ready:false};entries.set(i,e);
   e.load=()=>{if(entries.get(i)!==e||e.ready||!img.naturalWidth||!img.naturalHeight)return;
    try{const p=profiles[i],expected=env.PlushCore?.sizes?.[i];if(!expected||img.naturalWidth!==expected[0]||img.naturalHeight!==expected[1])return;
-    const patches=[patch(img,p[0],"blink",card.ownerDocument),patch(img,p[1],"blink",card.ownerDocument),p[2]&&patch(img,p[2],"mouth",card.ownerDocument)].filter(Boolean);
+    const pixels=texture(img,card.ownerDocument);if(!pixels)return;const patches=[patch(img,p[0],"blink",card.ownerDocument,pixels),patch(img,p[1],"blink",card.ownerDocument,pixels),p[2]&&patch(img,p[2],"mouth",card.ownerDocument,pixels)].filter(Boolean);
     layer.replaceChildren(...patches);e.ready=true;
    }catch{layer.replaceChildren()}
   };
