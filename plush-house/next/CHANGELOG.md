@@ -49,3 +49,10 @@
 - Added direct scene night-light toggle, fallback original art, corrected pressed state and bed palette, improved mattress/blanket shading.
 - Fixed tiny pet geometry on short landscape screens, guarded unknown tool IDs, expanded browser tests and fixed cache resource/missing count assertions.
 - Two new assets cached; no production merge or save schema change.
+
+## Stage 8.3–8.8 — development candidate
+- Added new kitchen, bathroom, playroom and garden SVG backdrops, joining day/night bedroom; integrated with fallback and offline caching.
+- Added direct tub tap and piano actions; distinguished selected furniture from toggle state, removed pet FX from global actions; water fill level changes visual.
+- Fixed sleep photo/outfit aspect mismatch, improved crown and outfit shading, introduced independent bounded fit tuning for 13 x 9 pet/item slots with backwards-compatible saves.
+- Added blanket/story/music motion poses, unsupported animation guard, gentler oscillator tones and distinct local speech rates. Larger action art and labels.
+- Updated unit, wardrobe, save, browser/offline regression scripts; added motion tests and non-deploying GitHub Actions QA. 639-clip local synthetic voice pack generated and decoded separately; not committed. No production merge. Stable release remains blocked.
