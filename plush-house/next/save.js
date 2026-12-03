@@ -9,8 +9,8 @@ globalThis.PlushSave={create:function createSave(core,getStorage){
  function load(){storage=access();status="ready";blocked=false;source="new";observed=null;
   if(!storage){status="unavailable";blocked=true;return core.normalize()}
   try{const raw=storage.getItem(KEY),backup=storage.getItem(BACKUP),p=check(raw),b=check(backup);observed=raw;
+   if([raw,backup].some(v=>{const parsed=parse(v);return parsed&&parsed.version!==undefined&&parsed.version!==1})){blocked=true;status="unsupported";source=p?"primary":b?"backup":"new";return core.normalize(p||b||{})}
    if(p){source="primary";return core.normalize(p)}
-   if([raw,backup].some(v=>{const parsed=parse(v);return parsed&&parsed.version!==undefined&&parsed.version!==1})){blocked=true;status="unsupported";source=b?"backup":"new";return core.normalize(b||{})}
    if(b){source="backup";status="recovered";return core.normalize(b)}
    if(raw!==null||backup!==null){blocked=true;status="damaged";return core.normalize()}
    const old=parse(storage.getItem(OLD));if(old){source="legacy";return core.normalize(old,true)}
@@ -20,7 +20,7 @@ globalThis.PlushSave={create:function createSave(core,getStorage){
  function save(value){if(blocked)return false;if(!storage)storage=access();if(!storage){status="unavailable";return false}
   let next;try{next=JSON.stringify(core.normalize(value));if(next.length>LIMIT)throw Error("large")}catch{status="failed";return false}
   try{const existing=storage.getItem(KEY);if(existing!==observed){blocked=true;status="conflict";return false}
-   if(existing===next)return true
+   if(existing===next){if(status!=="recovered")status="ready";return true}
    // Do not overwrite the last valid backup with damaged primary data.
    if(check(existing)&&existing!==next)storage.setItem(BACKUP,existing);
    storage.setItem(KEY,next);observed=next;if(status!=="recovered")status="ready";return true
