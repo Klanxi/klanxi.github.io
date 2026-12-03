@@ -114,3 +114,9 @@ dialog{width:min(640px,94vw);max-height:85dvh;overflow:auto;border:4px solid whi
 @media(max-height:550px) and (orientation:landscape){#actions button{min-height:48px}#actions .tool-picture{width:38px;height:28px}#objects .room-object strong{font-size:11px}}
 
 .fit-controls{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:8px 0;padding:7px;border-radius:15px;background:#f7e9e3}.fit-controls span{font-size:13px}.fit-controls button{min-width:44px;min-height:44px;padding:3px 9px}.fit-controls button:disabled{opacity:.45;cursor:default}
+
+/* Stage 9 RC: show actual drop targets for both tap selection and a fresh drag. */
+.pet-target.drop-ready{outline:2px dashed #9a76bc;outline-offset:3px;border-radius:19px}
+#actions button.drag-source{opacity:.62;outline:2px solid #7954aa}
+#actions button:not([data-draggable="true"]){touch-action:manipulation}
+@media(prefers-reduced-motion:reduce){.pet-target.drop-ready{outline-style:solid}}
