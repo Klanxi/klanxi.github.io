@@ -18,6 +18,12 @@ async function audioTests(create,assert){
  f.env.PLUSH_VOICE_PACK.ru["dry:0"]=["bad","bad","bad"];f.advance(2000);check(a.voice("bad voice",0,"ru","dry:0"),"recording attempt");await flush();check(f.utterances.at(-1).text==="bad voice"&&a.inspect().duck,"failed clip uses speech");f.utterances.at(-1).onend();f.env.speechSynthesis.getVoices=()=>[{lang:"ru-RU",localService:false}];check(!a.voice("нет голоса",0,"ru","missing")&&!a.inspect().duck,"no remote voice, unduck");
  a.stopAll();check(Object.values(a.inspect().channels).every(c=>!c.media&&!c.nodes),"all sources stopped");check(f.timers.size===0,"timers cleaned");
  for(const k of Object.keys(a.effects)){check(a.effect(k),"effect "+k);await flush();check(a.inspect().channels.effects.nodes>0,"effect synth "+k)}a.stopAll();
+ const bad=fake(),b=create(bad.env);b.apply({music:true});await b.unlock();
+ bad.env.speechSynthesis.speak=()=>{throw Error("speech unavailable")};
+ check(!b.voice("failed",0,"ru","missing"),"synchronous speech failure");check(!b.inspect().duck,"failed speech unducks");check([...bad.timers.values()].every(t=>t.ms!==12000),"failed speech leaves no watchdog");
+ bad.env.speechSynthesis.speak=u=>bad.utterances.push(u);check(b.voice("repeat",0,"ru","missing"),"initial speech");b.apply({voice:false,music:true});check(!b.inspect().duck,"mute cancels speech");b.apply({voice:true,music:true});check(b.voice("repeat",0,"ru","missing"),"unmute resets dedup");
+ check(!b.effect("constructor")&&!b.effect("toString"),"prototype effect keys rejected");check(!b.animal("0")&&!b.animal(-1)&&!b.animal(13),"invalid pet ids");check(!b.voice("hello",0,"xx","missing"),"invalid language");
+ const before=b.inspect().room;b.setRoom("constructor");check(b.inspect().room===before,"invalid room ignored");b.stopAll();check(bad.timers.size===0,"all timers cleaned after failure");
  return checks;
 }
 audioTests(globalThis.PlushAudio.create,assert).then(checks=>console.log(JSON.stringify({checks,status:'pass'}))).catch(e=>{console.error(e);process.exitCode=1});
