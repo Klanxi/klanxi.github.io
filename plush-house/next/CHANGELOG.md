@@ -56,3 +56,8 @@
 - Fixed sleep photo/outfit aspect mismatch, improved crown and outfit shading, introduced independent bounded fit tuning for 13 x 9 pet/item slots with backwards-compatible saves.
 - Added blanket/story/music motion poses, unsupported animation guard, gentler oscillator tones and distinct local speech rates. Larger action art and labels.
 - Updated unit, wardrobe, save, browser/offline regression scripts; added motion tests and non-deploying GitHub Actions QA. 639-clip local synthetic voice pack generated and decoded separately; not committed. No production merge. Stable release remains blocked.
+
+## Stage 9 release candidate preparation
+- Target hints now follow a fresh drag; clear drag source and highlights on cleanup; opening dialogs clears stale tools. Furniture animation failure cannot abort a successful action.
+- Scope cache names by application path to prevent preview/production cross-deletion. Existing legacy unscoped caches retained.
+- Build immutable voice-enabled overlay with per-file SHA-256, content fingerprint, full phrase coverage and MP3 header validation. CI tests overlay rather than source placeholder, including representative offline speech playback in all three languages, uploads candidate only on success; no auto-deployment.
