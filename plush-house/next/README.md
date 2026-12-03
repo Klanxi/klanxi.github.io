@@ -32,3 +32,6 @@ Run node plush-house/next/tests/save.test.cjs and node plush-house/next/tests/of
 
 ## Stage 8.1–8.2 prototype
 The room-object strip is inside the scene. Select seeds, watering or harvest, then tap or drag onto the garden bed; preparation and pouring target the corresponding furniture. Select the intended pet before preparing food or pouring. Existing per-pet saves and harvest rewards are retained. Bedroom furniture is independent of the photo, wardrobe and blanket; resting is a whole-photo pose approximation. The illustrated scene strip is not a full interior replacement. Real-browser and physical-device review remain pending.
+
+## Stage 8.3 — bedroom prototype
+Original daytime and evening SVG backdrops (`bedroom.svg`, `bedroom-night.svg`), selected by the existing dark flag; the scene night-light button toggles lighting and selects the evening tools (story remains available). Beds and pets stay independent of the background. On low landscape screens objects move into a side strip; short screens may still require vertical scrolling. The cache includes both new assets. Other rooms retain their original backgrounds. No save schema changes.
