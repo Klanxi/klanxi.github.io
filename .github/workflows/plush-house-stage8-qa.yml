@@ -1,4 +1,4 @@
-name: Plush House Stage 8 QA
+name: Plush House Stage 9 RC QA
 on:
   push:
     branches: ['plush-house/stage8-scene']
@@ -12,7 +12,7 @@ permissions:
 jobs:
   regression:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -34,22 +34,29 @@ jobs:
           sudo apt-get install -y espeak-ng ffmpeg
           python -m pip install playwright
           python -m playwright install --with-deps chromium
-      - name: Build all local speech profiles
+      - name: Build isolated voice-enabled release candidate
         run: |
-          node plush-house/next/tools/build-voice-pack.cjs
-          node -e "require('./plush-house/next/voice-pack.js');const p=globalThis.PLUSH_VOICE_PACK;const n=Object.values(p).flatMap(Object.values).flat().length;if(n!==639)throw Error('voice clips '+n);console.log(n+' voice clips')"
-      - name: Real browser and offline regressions
+          node plush-house/next/tools/build-release.cjs "$GITHUB_WORKSPACE/plush-house-rc"
+          node -e "const m=require('./plush-house-rc/RELEASE.json');if(m.voiceClips!==639)throw Error('voice clips '+m.voiceClips);console.log(m)"
+      - name: Real browser, offline and embedded voice regressions
         env:
+          PLUSH_ROOT: ${{ github.workspace }}/plush-house-rc/plush-house
           PLUSH_SCREENSHOTS: qa-screens
         run: |
           python plush-house/next/tests/browser.test.py
           python plush-house/next/tests/offline-browser.test.py
-      - name: Upload generated local voice pack and screenshots
+          python plush-house/next/tests/release-voice.test.py
+      - name: Upload diagnostic screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: plush-house-stage8-qa
-          path: |
-            plush-house/next/voice-pack.js
-            qa-screens/
+          name: plush-house-stage9-diagnostics
+          path: qa-screens/
           if-no-files-found: warn
+      - name: Upload tested release overlay (no deployment)
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: plush-house-stage9-release
+          path: plush-house-rc/
+          if-no-files-found: error
