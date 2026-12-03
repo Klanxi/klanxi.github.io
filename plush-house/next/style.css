@@ -112,3 +112,5 @@ dialog{width:min(640px,94vw);max-height:85dvh;overflow:auto;border:4px solid whi
 }
 @media(max-width:420px){#actions button{min-height:58px;padding:3px}#actions .tool-picture{width:42px;height:33px}#objects .room-object strong{font-size:10px}}
 @media(max-height:550px) and (orientation:landscape){#actions button{min-height:48px}#actions .tool-picture{width:38px;height:28px}#objects .room-object strong{font-size:11px}}
+
+.fit-controls{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:8px 0;padding:7px;border-radius:15px;background:#f7e9e3}.fit-controls span{font-size:13px}.fit-controls button{min-width:44px;min-height:44px;padding:3px 9px}.fit-controls button:disabled{opacity:.45;cursor:default}
