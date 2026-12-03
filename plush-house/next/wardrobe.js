@@ -45,7 +45,7 @@ globalThis.PlushWardrobe=(function(){
       const svg=svgNode('svg',{viewBox:'0 0 100 100',preserveAspectRatio:'none',class:'outfit','aria-hidden':'true'});
       Object.assign(svg.style,{left:'0',top:'0',width:'100%',height:'100%',overflow:'visible'});
       const im=svgNode('image',{href:src,x:r.x,y:r.y,width:r.w,height:r.h,preserveAspectRatio:'none'});
-      if(holes.length){const id='wardrobe-paw-'+(++serial),defs=svgNode('defs',{}),mask=svgNode('mask',{id,maskUnits:'userSpaceOnUse',x:0,y:0,width:100,height:100});mask.append(svgNode('rect',{width:100,height:100,fill:'white'}));for(const [cx,cy,rx,ry] of holes)mask.append(svgNode('ellipse',{cx,cy,rx,ry,fill:'black'}));defs.append(mask);im.setAttribute('mask','url(#'+id+')')}
+      if(holes.length){const id='wardrobe-paw-'+(++serial),defs=svgNode('defs',{}),mask=svgNode('mask',{id,maskUnits:'userSpaceOnUse',x:0,y:0,width:100,height:100});mask.append(svgNode('rect',{width:100,height:100,fill:'white'}));for(const [cx,cy,rx,ry] of holes)mask.append(svgNode('ellipse',{cx,cy,rx,ry,fill:'black'}));defs.append(mask);svg.append(defs);im.setAttribute('mask','url(#'+id+')')}
       svg.append(im);sprite.append(svg);
     }
     add(clothes?.[style?.shirt-1],f.garment,f.garment?.holes);
