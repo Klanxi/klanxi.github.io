@@ -14,9 +14,9 @@ globalThis.PlushMotion=(function(){
       case 'water':case 'soap':case 'rinse':case 'rinsed':case 'dry':frames=[pose(),pose(-2,0,-tilt),pose(2,0,tilt),pose(-1,0,-tilt),pose()];duration=560;break;
       case 'brush':case 'hug':frames=[pose(),pose(0,0,tilt,1.015,.99),pose(0,0,-tilt*.5),pose()];break;
       case 'bed':frames=[pose(),pose(0,0,tilt*.5,1.02,.97),pose()];duration=900;break;
-      case 'dance':frames=[pose(),pose(-4,-jump,-tilt),pose(4,-jump,tilt),pose(-3,-jump*.6,-tilt),pose()];duration=950;break;
+      case 'swing':case 'slide':case 'walk':case 'dance':frames=[pose(),pose(-4,-jump,-tilt),pose(4,-jump,tilt),pose(-3,-jump*.6,-tilt),pose()];duration=950;break;
       case 'dress':frames=[pose(),pose(0,-3,-tilt),pose(0,-3,tilt),pose()];break;
-      case 'wake':case 'ball':case 'duck':case 'flower':case 'butterfly':frames=[pose(),pose(0,-jump,tilt),pose(0,0,0,1.025,.97),pose()];break;
+      case 'wake':case 'ball':case 'duck':case 'flower':case 'butterfly':case 'blocks':case 'train':case 'car':case 'balloon':case 'matchWin':case 'harvest':case 'bubble':frames=[pose(),pose(0,-jump,tilt),pose(0,0,0,1.025,.97),pose()];break;
       default:return;
     }
     stop(i);const a=sprite.animate(frames,{duration,easing:'ease-in-out'});active.set(i,a);const clean=()=>{if(active.get(i)===a)active.delete(i)};a.onfinish=clean;a.oncancel=clean;
