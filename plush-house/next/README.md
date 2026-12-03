@@ -1,6 +1,6 @@
 # Plush House — Next Core Preview
 
-Development preview; not a 1.0 release. Existing 0.8 remains the production version.
+Development preview; not a 1.0 release. Next Core is published at the original entry point; this Stage 8 branch is not production-approved.
 Clone the branch, then from repository root run `python -m http.server 8000` and open http://localhost:8000/plush-house/next/. No npm dependencies for the game.
 
 Original 13 WebP toys and existing garment/accessory/audio resources are reused. Five rooms; up to three independently selectable pets; feeding, sequential bathing, play, sleeping, garden and wardrobe; RU/EN/RO. Touch/tap or pointer drag. Separate preview save key, one-way import from 0.8. No external APIs.
@@ -29,3 +29,6 @@ Settings → Experimental face motion (off by default). Original photographs rem
 Settings → Progress and offline: shows save/cache status, downloads a JSON progress file, accepts a compatible JSON file only after explicit replacement confirmation. Progress is local to the browser, with one prior valid backup in a separate key. A valid old 0.8 save is imported only if no preview save/backup exists; the old key is retained. Damaged or unsupported saves, read failures and detected cross-tab changes pause autosave; export unsaved progress before reloading. Backup is a recovery aid, not cloud synchronization. Simultaneous tabs are not transactional; use one active tab.
 The manifest and service worker are scoped to next/; 21 core shell resources including parent shared assets are cached together. A first successful online load over HTTPS (or localhost) is necessary. Cache-ready status is checked by messaging the controlling worker. Bump RELEASE in sw.js whenever any shell dependency changes. Existing clients stay on the previous worker until closed. Cache eviction and device-specific installation remain possible. The offline voice pack is still optional and incomplete in the branch.
 Run node plush-house/next/tests/save.test.cjs and node plush-house/next/tests/offline.test.cjs. For actual browser validation from a served checkout run python plush-house/next/tests/offline-browser.test.py (requires Chromium/Playwright). This last test has NOT run in the restricted environment.
+
+## Stage 8.1–8.2 prototype
+The room-object strip is inside the scene. Select seeds, watering or harvest, then tap or drag onto the garden bed; preparation and pouring target the corresponding furniture. Select the intended pet before preparing food or pouring. Existing per-pet saves and harvest rewards are retained. Bedroom furniture is independent of the photo, wardrobe and blanket; resting is a whole-photo pose approximation. The illustrated scene strip is not a full interior replacement. Real-browser and physical-device review remain pending.
