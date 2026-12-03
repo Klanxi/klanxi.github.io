@@ -14,16 +14,16 @@ globalThis.PlushCore=(function createCore(){
       care:Array.from({length:N},(_,i)=>care(s.care?.[i]||{},legacy)),
       stats:Array.from({length:N},(_,i)=>Array.from({length:4},(_,j)=>int(s.stats?.[i]?.[j],0,100,60))),
       styles:Array.from({length:N},(_,i)=>({shirt:int(s.styles?.[i]?.shirt,0,9),hat:int(s.styles?.[i]?.hat,0,7),blanket:int(s.styles?.[i]?.blanket,0,7)})),
-      decor:Object.fromEntries(rooms.map(r=>[r,int(s.decor?.[r],0,5)])),prep:Array.from({length:N},(_,i)=>int(s.prep?.[i],0,2)),beds:Array.from({length:N},(_,i)=>int(s.beds?.[i],0,3)),bathLevel:int(s.bathLevel,0,3),tap:!!s.tap,plant:int(s.plant,0,3),games:Array.from({length:N},(_,i)=>({round:int(s.games?.[i]?.round,0,100000),wins:int(s.games?.[i]?.wins,0,100000)})),stars:int(s.stars,0,100000)};
+      decor:Object.fromEntries(rooms.map(r=>[r,int(s.decor?.[r],0,5)])),prep:Array.from({length:N},(_,i)=>int(s.prep?.[i],0,2)),cups:Array.from({length:N},(_,i)=>!!s.cups?.[i]),beds:Array.from({length:N},(_,i)=>int(s.beds?.[i],0,3)),bathLevel:int(s.bathLevel,0,3),tap:!!s.tap,plant:int(s.plant,0,3),games:Array.from({length:N},(_,i)=>({round:int(s.games?.[i]?.round,0,100000),wins:int(s.games?.[i]?.wins,0,100000)})),stars:int(s.stars,0,100000)};
   };
   const allowed={food:["eat","drink","prepare","serve","pour","tidy"],bath:["water","soap","rinse","dry","brush","duck","tap","fill","drain","bubble"],play:["ball","dance","hug","blocks","train","car","piano","drum","balloon","draw"],sleep:["bed","cover","wake","light","bedStyle","story"],garden:["flower","butterfly","ball","hug","swing","sand","slide","plant","grow","harvest","picnic","walk"]};
   // Item ids are validated by the reducer; action ids remain valid for older callers.
   const itemDefs={
     apple:["food","eat",10],banana:["food","eat",12],berry:["food","eat",8],carrot:["food","eat",10],bread:["food","eat",12],cheese:["food","eat",14],porridge:["food","eat",16],cookie:["food","eat",8],juice:["food","drink",10],milk:["food","drink",12],tea:["food","drink",8],
-    cutFruit:["food","prepare"],mixFruit:["food","prepare"],fruitBowl:["food","serve"],jug:["food","pour"],spoon:["food","eat",12],dishes:["food","tidy"],
+    cutFruit:["food","prepare"],mixFruit:["food","prepare"],fruitBowl:["food","serve"],jug:["food","pour"],cup:["food","drink",8],spoon:["food","eat",12],dishes:["food","tidy"],
     faucet:["bath","tap"],tubFill:["bath","fill"],tubDrain:["bath","drain"],shampoo:["bath","soap"],sponge:["bath","soap"],shower:["bath","rinse"],towel:["bath","dry"],hairdryer:["bath","dry"],comb:["bath","brush"],bubbles:["bath","bubble"]
   };
-  function actionFor(room,id){const def=Object.hasOwn(itemDefs,id)?itemDefs[id]:null;return def?(def[0]===room?def[1]:null):allowed[room]?.includes(id)||id==="wake"?id:null}
+  function actionFor(room,id){const def=Object.prototype.hasOwnProperty.call(itemDefs,id)?itemDefs[id]:null;return def?(def[0]===room?def[1]:null):allowed[room]?.includes(id)||id==="wake"?id:null}
   function gameTarget(round,pet){return (round+pet*2)%3}
   function reduce(current,action){
     const s=normalize(current),a=action||{},i=valid(a.pet)?a.pet:s.active, c=s.care[i], fail=event=>({state:current,event,changed:false,pet:i}), ok=event=>({state:s,event,changed:true,pet:i}), add=(j,n)=>s.stats[i][j]=Math.min(100,s.stats[i][j]+n);
@@ -42,11 +42,11 @@ globalThis.PlushCore=(function createCore(){
     const deny=event=>ok(event);
     if(c.asleep&&id!=="wake"&&!["light","tap","fill","drain","tidy","bedStyle"].includes(id)&&!(s.room==="sleep"&&id==="cover"))return deny("sleeping");
     switch(id){
-      case"eat":case"drink":add(0,itemDefs[a.id]?.[2]??12);return ok(id);
-      case"prepare":if(s.prep[i]>=2)return deny("readyServe");s.prep[i]++;return ok(s.prep[i]===2?"readyServe":"prepare");
+      case"eat":case"drink":if(a.id==="cup"){if(!s.cups[i])return deny("needPour");s.cups[i]=false}add(0,itemDefs[a.id]?.[2]??12);return ok(id);
+      case"prepare":if(s.prep[i]>=2)return deny("readyServe");if(a.id==="mixFruit"&&s.prep[i]===0)return deny("needCut");if(a.id==="cutFruit"&&s.prep[i]===1)return deny("needMix");s.prep[i]++;return ok(s.prep[i]===2?"readyServe":"prepare");
       case"serve":if(s.prep[i]!==2)return deny("needPrepare");s.prep[i]=0;add(0,18);return ok("eat");
-      case"pour":add(0,8);return ok("drink");
-      case"tidy":return ok("tidy");
+      case"pour":if(s.cups[i])return deny("cupFull");s.cups[i]=true;return ok("pour");
+      case"tidy":s.cups[i]=false;return ok("tidy");
       case"tap":s.tap=!s.tap;return ok(s.tap?"tapOn":"tapOff");
       case"fill":if(s.bathLevel===3)return deny("tubFull");s.tap=true;s.bathLevel++;return ok("fill");
       case"drain":s.bathLevel=0;s.tap=false;return ok("drain");
