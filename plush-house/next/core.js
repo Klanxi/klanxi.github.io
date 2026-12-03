@@ -23,7 +23,7 @@ globalThis.PlushCore=(function createCore(){
     if(a.type==="lang"){if(!["ru","en","ro"].includes(a.lang))return fail("invalid");s.lang=a.lang;return ok("lang")}
     if(a.type==="toggle"){if(!["sound","voice"].includes(a.key))return fail("invalid");s[a.key]=!s[a.key];return ok("toggle")}
     if(a.type==="join"){if(!valid(a.pet))return fail("invalid");if(s.party.includes(i)){s.active=i;return ok("select")}if(s.party.length===3)return fail("full");s.party.push(i);s.active=i;return ok("join")}
-    if(a.type==="leave"){if(!s.party.includes(i)||s.party.length===1)return fail("keep");s.party=s.party.filter(p=>p!==i);if(s.active===i)s.active=s.party[0];return ok("leave")}
+    if(a.type==="leave"){if(!valid(a.pet)||!s.party.includes(i)||s.party.length===1)return fail("keep");s.party=s.party.filter(p=>p!==i);if(s.active===i)s.active=s.party[0];return ok("leave")}
     if((a.pet!==undefined&&!valid(a.pet))||!s.party.includes(i))return fail("invalid");
     s.active=i;
     if(a.type==="select")return ok("select");
