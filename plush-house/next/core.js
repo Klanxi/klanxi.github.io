@@ -1,7 +1,7 @@
 'use strict';
 globalThis.PlushCore=(function createCore(){
   const N=13, rooms=["food","bath","play","sleep","garden"], sizes=[[233,369],[235,369],[216,383],[233,365],[237,360],[237,352],[251,353],[231,340],[244,350],[266,346],[425,375],[291,374],[306,392]];
-  const valid=i=>Number.isInteger(i)&&i>=0&&i<N, clamp=(v,a,b,d=a)=>v!=null&&v!==""&&Number.isFinite(Number(v))?Math.max(a,Math.min(b,Number(v))):d;
+  const valid=i=>Number.isInteger(i)&&i>=0&&i<N, clamp=(v,a,b,d=a)=>v!=null&&typeof v!=="boolean"&&v!==""&&Number.isFinite(Number(v))?Math.max(a,Math.min(b,Number(v))):d;
   const int=(v,a,b,d=a)=>Math.round(clamp(v,a,b,d));
   const care=(c={},legacy=false)=>{const foam=int(legacy?Math.ceil(Number(c.foam||0)/8):c.foam,0,3);return {foam,wet:!!c.wet||foam>0,clean:!!c.clean&&foam===0,asleep:!!c.asleep,covered:!!c.covered}};
   const normalize=(s={},legacy=false)=>{
@@ -26,11 +26,11 @@ globalThis.PlushCore=(function createCore(){
     if(a.type==="leave"){if(!valid(a.pet)||!s.party.includes(i)||s.party.length===1)return fail("keep");s.party=s.party.filter(p=>p!==i);if(s.active===i)s.active=s.party[0];return ok("leave")}
     if((a.pet!==undefined&&!valid(a.pet))||!s.party.includes(i))return fail("invalid");
     s.active=i;
-    if(a.type==="select")return ok("select");
+    if(a.type==="select")return ok(c.asleep?"sleeping":"select");
     if(a.type==="outfit"){if(!["shirt","hat","blanket"].includes(a.key)||!Number.isInteger(a.value)||a.value<0||a.value>{shirt:9,hat:7,blanket:7}[a.key])return fail("invalid");s.styles[i][a.key]=a.value;return ok("dress")}
-    if(a.type!=="act"||!allowed[s.room].includes(a.id))return fail("invalid");
+    if(a.type!=="act"||(!allowed[s.room].includes(a.id)&&a.id!=="wake"))return fail("invalid");
     const deny=event=>ok(event);
-    if(c.asleep&&!(s.room==="sleep"&&["wake","cover","light"].includes(a.id)))return deny("sleeping");
+    if(c.asleep&&a.id!=="wake"&&!(s.room==="sleep"&&["cover","light"].includes(a.id)))return deny("sleeping");
     switch(a.id){
       case"eat":case"drink":add(0,12);return ok(a.id);
       case"water":c.wet=true;return ok("water");
