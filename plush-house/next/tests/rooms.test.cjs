@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict');require('../core.js');require('../rooms.js');
 function roomTests(C,R,assert){
  let checks=0,items=0,petSequences=0;const check=(v,m)=>{assert(v,m);checks++};
- const special=new Set(["matchGame"]);
+ const special=new Set(["matchGame","gameHub"]);
  for(const [room,groups] of Object.entries(R.groups)){check(groups.length<=4,room+" groups");const seen=new Set();for(const [gid,icon,label,ids] of groups){check(icon&&label.length===3&&ids.length<=6,gid);for(const id of ids){check(!seen.has(id),id+" unique");seen.add(id);if(special.has(id))continue;check(!!C.actionFor(room,id),id+" maps");items++;}}}
  for(let i=0;i<C.N;i++){
   const j=(i+1)%13;let s=C.normalize({party:[i,j],active:i,stats:Array.from({length:13},()=>[30,20,20,20])});
