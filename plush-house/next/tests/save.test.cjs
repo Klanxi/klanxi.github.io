@@ -20,6 +20,7 @@ function saveTests(C,make,assert){
  for(const raw of ["",null,"[]","{}",'{"format":"plush-house-next-save","version":2}',str({format:"plush-house-next-save",version:1,state:{version:1}}),"x".repeat(a.limit+1)])check(a.inspectImport(raw)===null,"reject invalid import");
  check(bad.replace(bad.inspectImport(exported))&&bad.inspect().status==="ready","explicit recovery");check(JSON.parse(x.m.get(KEY)).stars===12,"explicit import saved");
  const removed=fixture(),rem=removed.open();rem.load();rem.save(base());removed.m.delete(KEY);check(!rem.save(base())&&rem.inspect().status==="conflict","external deletion protected");
+ const fitFixture=fixture(),fitSave=fitFixture.open();fitSave.load();let tuned=C.normalize({party:[0,2],styles:[{shirt:2}]});tuned=C.reduce(tuned,{type:'fitShirt',pet:0,value:2}).state;check(fitSave.save(tuned),"save custom fit");check(fitFixture.open().load().styles[0].shirtFit[2]===2,"restore custom fit");check(C.normalize({styles:[{shirtFit:[99,99,-99]}]}).styles[0].shirtFit.join(",")==="0,2,-2,0,0,0,0,0,0,0","bound imported fit");
  return checks
 }
 console.log(JSON.stringify({checks:saveTests(PlushCore,PlushSave.create,assert),status:'pass'}));

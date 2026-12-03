@@ -13,13 +13,16 @@ globalThis.PlushMotion=(function(){
       case 'eat':case 'drink':frames=[pose(),pose(0,0,tilt/2,1.018,.965),pose(),pose(0,0,-tilt/2,1.015,.965),pose()];duration=760;break;
       case 'water':case 'soap':case 'rinse':case 'rinsed':case 'dry':frames=[pose(),pose(-2,0,-tilt),pose(2,0,tilt),pose(-1,0,-tilt),pose()];duration=560;break;
       case 'brush':case 'hug':frames=[pose(),pose(0,0,tilt,1.015,.99),pose(0,0,-tilt*.5),pose()];break;
+      case 'cover':case 'uncover':frames=[pose(),pose(0,0,tilt*.35,1.012,.985),pose()];duration=460;break;
+      case 'story':frames=[pose(),pose(0,0,tilt*.3),pose()];duration=1100;break;
+      case 'piano':case 'drum':frames=[pose(),pose(-2,-3,-tilt),pose(2,-3,tilt),pose()];duration=700;break;
       case 'bed':frames=[pose(),pose(0,0,tilt*.5,1.02,.97),pose()];duration=900;break;
       case 'swing':case 'slide':case 'walk':case 'dance':frames=[pose(),pose(-4,-jump,-tilt),pose(4,-jump,tilt),pose(-3,-jump*.6,-tilt),pose()];duration=950;break;
       case 'dress':frames=[pose(),pose(0,-3,-tilt),pose(0,-3,tilt),pose()];break;
       case 'join':case 'miniWin':case 'wake':case 'ball':case 'duck':case 'flower':case 'butterfly':case 'blocks':case 'train':case 'car':case 'balloon':case 'matchWin':case 'harvest':case 'bubble':frames=[pose(),pose(0,-jump,tilt),pose(0,0,0,1.025,.97),pose()];break;
       default:return;
     }
-    stop(i);const a=sprite.animate(frames,{duration,easing:'ease-in-out'});active.set(i,a);const clean=()=>{if(active.get(i)===a)active.delete(i)};a.onfinish=clean;a.oncancel=clean;
+    stop(i);let a;try{a=sprite.animate(frames,{duration,easing:'ease-in-out'})}catch{return}active.set(i,a);const clean=()=>{if(active.get(i)===a)active.delete(i)};a.onfinish=clean;a.oncancel=clean;
   }
   function clear(){for(const i of [...active.keys()])stop(i)}
   return {profiles,idle,play,stop,clear};

@@ -35,7 +35,7 @@ dialog{width:min(640px,94vw);max-height:85dvh;overflow:auto;border:4px solid whi
 .audio-setting{padding:6px 10px 12px;margin:8px 0;border:2px solid #f1dedb;border-radius:16px}.audio-setting .settings-row{margin:3px 0 8px}.audio-setting label{font-size:12px;color:#715c78}.volume-row{display:flex;align-items:center;gap:12px;min-height:44px}.volume-slider{flex:1;min-width:0;accent-color:#9465a6;min-height:44px}.volume-row output{min-width:3.4em;text-align:right;font-variant-numeric:tabular-nums}
 
 /* Stage 4 room objects and local effects. Furniture groups keep the tool tray compact. */
-#roomStatus{font-size:12px;text-align:center;min-height:18px;line-height:1.4}#objects{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:5px}#objects .room-object{min-height:55px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px;font-size:10px;line-height:1.12;background:linear-gradient(160deg,#fff9e8,#f7d8c5);box-shadow:0 3px 0 #e0c5c3}#objects .room-object span{font-size:27px;line-height:1.1}#objects .room-object[aria-pressed=true]{border-color:#ad7850;background:#ffe5a7}#actions{grid-template-columns:repeat(auto-fit,minmax(68px,1fr))}.room-fx{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:visible}.fx-prop,.fx-particle{position:absolute;left:var(--fx-x);top:var(--fx-y);pointer-events:none}.fx-prop{font-size:clamp(25px,6vw,48px);animation:propTouch .8s ease both;filter:drop-shadow(0 3px 2px #51354c55)}.fx-particle{animation:particle .72s ease-out both;animation-delay:var(--delay);font-size:20px;color:#ffd25b}.fx-drop{width:12px;height:18px;background:linear-gradient(135deg,#e3faff,#62c1ee);border-radius:65% 45% 70% 70%;border:1px solid #ffffffcc}.fx-bubble{width:23px;height:23px;background:radial-gradient(circle at 28% 24%,white,#d3faff88 35%,#9bcde844 65%);border:2px solid #fff;border-radius:50%}.pet-bed{position:absolute;z-index:-1;left:-2%;width:104%;bottom:-1%;height:18%;border:3px solid #fff5df;border-radius:17px;background:linear-gradient(#d8b0a1,#af7f69);box-shadow:0 4px 0 #795a4650}.pet-bed[data-style="1"]{background:linear-gradient(#efc3d4,#c68fa9)}.pet-bed[data-style="2"]{background:linear-gradient(#bae1da,#77aba3)}.pet-bed[data-style="3"]{background:linear-gradient(#dcd2f8,#a79acb)}.game-target{text-align:center;font-size:70px;line-height:1.25;margin:8px 0}.game-hint{text-align:center;font-size:15px}.game-choices,.draw-palette{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.game-shape{flex:1;min-height:84px;font-size:44px}.color-swatch{width:48px;height:48px;min-width:48px;border-radius:50%;border:3px solid #fff}.color-swatch[aria-pressed=true]{outline:3px solid #675277}.draw-canvas{display:block;width:100%;height:auto;aspect-ratio:600/320;touch-action:none;border:3px dashed #dcc6e8;border-radius:16px;background:#fff;margin:12px 0}
+#roomStatus{font-size:12px;text-align:center;min-height:18px;line-height:1.4}#objects{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:5px}#objects .room-object{min-height:55px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px;font-size:10px;line-height:1.12;background:linear-gradient(160deg,#fff9e8,#f7d8c5);box-shadow:0 3px 0 #e0c5c3}#objects .room-object span{font-size:27px;line-height:1.1}#objects .room-object[aria-pressed=true]{border-color:#ad7850;background:#ffe5a7}#actions{grid-template-columns:repeat(auto-fit,minmax(68px,1fr))}.room-fx{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:visible}.fx-prop,.fx-particle{position:absolute;left:var(--fx-x);top:var(--fx-y);pointer-events:none}.fx-prop{font-size:clamp(25px,6vw,48px);animation:propTouch .8s ease both;filter:drop-shadow(0 3px 2px #51354c55)}.fx-particle{animation:particle .72s ease-out both;animation-delay:var(--delay);font-size:20px;color:#ffd25b}.fx-drop{width:12px;height:18px;background:linear-gradient(135deg,#e3faff,#62c1ee);border-radius:65% 45% 70% 70%;border:1px solid #ffffffcc}.fx-bubble{width:23px;height:23px;background:radial-gradient(circle at 28% 24%,white,#d3faff88 35%,#9bcde844 65%);border:2px solid #fff;border-radius:50%}.game-target{text-align:center;font-size:70px;line-height:1.25;margin:8px 0}.game-hint{text-align:center;font-size:15px}.game-choices,.draw-palette{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.game-shape{flex:1;min-height:84px;font-size:44px}.color-swatch{width:48px;height:48px;min-width:48px;border-radius:50%;border:3px solid #fff}.color-swatch[aria-pressed=true]{outline:3px solid #675277}.draw-canvas{display:block;width:100%;height:auto;aspect-ratio:600/320;touch-action:none;border:3px dashed #dcc6e8;border-radius:16px;background:#fff;margin:12px 0}
 @keyframes propTouch{0%{transform:translate(-50%,-50%) scale(.65);opacity:0}20%,65%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-75%) scale(.8);opacity:0}}@keyframes particle{0%{transform:translate(-50%,-50%) scale(.5);opacity:0}25%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.85);opacity:0}}
 @media(max-width:420px){#objects .room-object{min-height:48px}#objects .room-object span{font-size:24px}#actions{grid-template-columns:repeat(auto-fit,minmax(54px,1fr))}.room{height:clamp(340px,52dvh,420px)}header{flex-wrap:nowrap}h1{font-size:14px;line-height:1.1;flex:1;min-width:0}h1 small{display:none}.top-tools button{min-width:40px;min-height:40px;font-size:20px}.top-tools{gap:4px}}@media(max-height:550px) and (orientation:landscape){#objects .room-object{min-height:42px;flex-direction:row;gap:4px}.room{height:clamp(205px,48dvh,300px)}}
 
@@ -49,3 +49,74 @@ dialog{width:min(640px,94vw);max-height:85dvh;overflow:auto;border:4px solid whi
 .face-rig{position:absolute;inset:0;pointer-events:none;z-index:0}.rig-patch{position:absolute;display:block;pointer-events:none;opacity:0}.rig-blink{animation:rigBlink var(--blink-time,4s) linear infinite;animation-delay:var(--blink-delay,0s)}.rig-asleep .rig-blink{animation:none;opacity:1}.rig-speaking .rig-mouth{animation:rigSpeak .28s ease-in-out infinite}.pet-layers{z-index:1}.wet .face-rig{filter:brightness(.92) saturate(1.15)}@keyframes rigBlink{0%,89%,100%{opacity:0}92%,95%{opacity:1}}@keyframes rigSpeak{0%,100%{opacity:0}50%{opacity:1}}@keyframes breathe{50%{transform:scale(var(--breath-x,1.018),var(--breath-y,.989))}}@media(prefers-reduced-motion:reduce){.rig-patch{animation:none!important;opacity:0!important}}@media(max-width:420px){.mini-piano{grid-template-columns:repeat(4,minmax(0,1fr))}.mini-key{min-height:64px}}
 
 #saveWarning{margin:0;padding:8px 12px;border-radius:12px;background:#fff6da;font-size:12px;text-align:center}.save-panel{margin:14px 0 0;padding:12px;border:2px solid #ead7d1;border-radius:16px;display:grid;gap:8px}.save-panel h3,.save-panel p{margin:0;font-size:13px}.save-panel input{max-width:100%;min-height:44px;font:inherit;font-size:12px}.save-panel button:disabled{opacity:.5;cursor:default}
+
+/* Stage 8.1: furniture sits outside the animated photo/wardrobe stacking context. */
+.pet-bed,.bed-front,.bed-cover{position:absolute;pointer-events:none}
+.pet-bed[hidden],.bed-front[hidden],.bed-cover[hidden]{display:none}
+.pet-bed,.bed-front{--wood:#c39575;--wood-dark:#92664c;--wood-light:#f4d8b9;--linen:#f6e5ce}
+.pet-bed[data-style="1"],.bed-front[data-style="1"]{--wood:#d99cba;--wood-dark:#a76384;--wood-light:#f9ddea;--linen:#fff0f5}
+.pet-bed[data-style="2"],.bed-front[data-style="2"]{--wood:#89bfb4;--wood-dark:#527e77;--wood-light:#c8ece3;--linen:#e5f6ee}
+.pet-bed[data-style="3"],.bed-front[data-style="3"]{--wood:#afa0d5;--wood-dark:#7968a5;--wood-light:#e5dcfa;--linen:#f2ecff}
+.pet-bed{z-index:0;inset:57% 1% 0;filter:drop-shadow(0 3px 2px #50352830)}
+.bed-headboard{position:absolute;inset:0 2% 21%;border:2px solid var(--wood-dark);border-radius:28% 28% 12% 12%;background:linear-gradient(125deg,var(--wood-light),var(--wood) 72%);box-shadow:inset 0 3px 3px #ffffff55}
+.bed-mattress{position:absolute;inset:60% 0 5%;border:2px solid var(--wood-dark);border-radius:40% 40% 20% 20%;background:linear-gradient(165deg,#fffdf7,var(--linen));box-shadow:0 4px 0 var(--wood),0 6px 0 var(--wood-dark)}
+.bed-pillow{position:absolute;left:7%;top:36%;width:38%;height:31%;border-radius:30%;background:linear-gradient(145deg,#fffdf8,var(--linen));box-shadow:inset 0 -3px 5px #8e6f6825,0 2px 3px #493e3c44;rotate:-8deg}
+.pet-target>.sprite{z-index:1}
+.bed-cover{z-index:2;inset:0}
+.bed-cover .blanket{left:5%;width:90%;bottom:6%;height:29%;border:2px solid #fff5e9;border-radius:20% 20% 12% 12%;box-shadow:inset 0 -6px 8px #55405f22,0 3px 4px #55405f30}
+.bed-front{z-index:3;left:1%;right:1%;bottom:0;height:8%;border-radius:14px 14px 9px 9px;border:2px solid var(--wood-dark);background:linear-gradient(var(--wood-light),var(--wood));box-shadow:0 3px 0 var(--wood-dark)}
+.pet.in-bedroom.sleeping .sprite{inset:0;width:100%;height:100%;scale:.85;rotate:-5deg;transform-origin:50% 100%}
+.pet.in-bedroom.sleeping .bed-cover .blanket{height:36%}
+/* Stage 8.2 prototype: reserve an object zone inside the scene without shrinking pets. */
+.room{height:clamp(450px,calc(53dvh + 80px),610px)}
+#viewport{top:129px}
+#feedback{max-height:42px;overflow:auto;pointer-events:auto}
+#objects{position:absolute;top:52px;left:6px;right:6px;z-index:4;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-columns:none;gap:5px;align-items:center}
+#objects .room-object{height:68px;min-height:0;min-width:0;flex-direction:column;gap:1px;padding:2px;background:linear-gradient(150deg,#fffdf3e8,#f6dfc7eb);box-shadow:0 2px 4px #694b4433;border-radius:13px}
+#objects .furniture-picture{height:43px;max-width:100%;object-fit:contain}
+#objects .room-object strong{font-size:clamp(10px,1.3vw,13px);overflow-wrap:anywhere;line-height:1.1}
+#objects .room-object.drop-ready{outline:3px dashed #7954aa;outline-offset:1px;background:#fff0bf}
+@media(max-width:420px){.room{height:clamp(450px,calc(52dvh + 80px),530px)}}
+@media(max-height:550px) and (orientation:landscape){
+ .room{height:clamp(375px,75dvh,420px)}
+ #viewport{top:49px;left:132px}
+ #objects{top:49px;bottom:23px;left:6px;right:auto;width:120px;grid-auto-flow:row;grid-template-columns:1fr;grid-auto-rows:minmax(44px,1fr)}
+ #objects .room-object{height:auto;min-height:44px;flex-direction:row}
+ #objects .furniture-picture{width:42px;height:39px;flex:none}
+}
+
+/* Stage 8.3: bedroom background and independent physical furniture controls. */
+#art .scene-backdrop{display:block;width:100%;height:100%;object-fit:cover;object-position:center bottom}
+.room[data-room="sleep"].dark:not(.fallback-art) #art{filter:none}
+.room[data-room="sleep"] #objects .room-object{background:#fff9eeec;box-shadow:0 3px 9px #533a4029}
+.room[data-room="sleep"] #objects [data-group="night"][aria-pressed=true]{background:#ffedbd;border-color:#e0b775}
+.room[data-room="sleep"] #objects [data-group="night"][aria-pressed=false]{background:#e4ddec;border-color:#b7aac9}
+.room[data-room="sleep"] .bed-headboard{background:linear-gradient(125deg,var(--wood-light),var(--wood) 72%);box-shadow:inset 0 0 0 3px #fff5e84d,inset 0 -4px 8px #6a4a3c23}
+.room[data-room="sleep"] .bed-mattress{background:repeating-linear-gradient(0deg,#ffffff26 0 1px,transparent 1px 5px),linear-gradient(165deg,#fffdf7,var(--linen));box-shadow:0 4px 0 var(--wood),0 6px 0 var(--wood-dark)}
+.room[data-room="sleep"] .bed-cover .blanket{background-image:radial-gradient(circle,#fff5de 2px,transparent 3px),repeating-linear-gradient(90deg,#ffffff10 0 1px,transparent 1px 4px),linear-gradient(140deg,#ffffff35,#68568425);background-size:17px 17px,100% 100%,100% 100%}
+@media(min-width:650px) and (min-height:551px){.room[data-room="sleep"] #objects{grid-template-columns:116px 116px;grid-auto-columns:auto;justify-content:space-between;left:14px;right:14px}}
+
+/* Stage 8.3–8.7: larger state-aware furniture and accessible compact tools. */
+#objects .room-object[data-selected="true"]{border-color:#b77c38;box-shadow:0 2px 6px #77544833}
+#objects .room-object .furniture-picture{filter:drop-shadow(0 2px 2px #60475325)}
+#objects .room-object strong{font-size:clamp(11px,1.3vw,14px)}
+#actions button{min-height:64px;gap:3px;padding:4px}
+#actions .tool-picture{width:52px;height:40px}
+#actions strong,#nav strong{font-size:clamp(11px,1.3vw,14px);overflow-wrap:anywhere;line-height:1.15}
+#actions button:focus-visible,#objects button:focus-visible{outline-offset:1px}
+.pet-target>.sprite .outfit{filter:drop-shadow(0 1px 1px #4e352b25)}
+@media(min-width:650px) and (min-height:551px){
+ #objects{grid-auto-columns:minmax(0,150px);justify-content:space-evenly}
+ #objects .room-object{height:72px}
+ #objects .furniture-picture{height:47px}
+}
+@media(max-width:420px){#actions button{min-height:58px;padding:3px}#actions .tool-picture{width:42px;height:33px}#objects .room-object strong{font-size:10px}}
+@media(max-height:550px) and (orientation:landscape){#actions button{min-height:48px}#actions .tool-picture{width:38px;height:28px}#objects .room-object strong{font-size:11px}}
+
+.fit-controls{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:8px 0;padding:7px;border-radius:15px;background:#f7e9e3}.fit-controls span{font-size:13px}.fit-controls button{min-width:44px;min-height:44px;padding:3px 9px}.fit-controls button:disabled{opacity:.45;cursor:default}
+
+/* Stage 9 RC: show actual drop targets for both tap selection and a fresh drag. */
+.pet-target.drop-ready{outline:2px dashed #9a76bc;outline-offset:3px;border-radius:19px}
+#actions button.drag-source{opacity:.62;outline:2px solid #7954aa}
+#actions button:not([data-draggable="true"]){touch-action:manipulation}
+@media(prefers-reduced-motion:reduce){.pet-target.drop-ready{outline-style:solid}}

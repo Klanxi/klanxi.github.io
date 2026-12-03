@@ -38,3 +38,26 @@
 ## Next Core — Stage 7
 - Fixed late TTS callback after synchronous failure and incomplete facial patch readiness. Added safe save manager, previous-valid backup, legacy migration protection, explicit JSON export/import confirmation, storage warnings and conflict detection.
 - Added scoped PWA manifest, original SVG icon, versioned service-worker shell (21 resources), offline cache status and failed-install cleanup. Main unchanged. 42 save and 60 simulated cache assertions passed; 197 audio assertions and all prior pure suites passed. Real HTTP/offline test written, not executed because Chromium localhost navigation is blocked. No stable release claim.
+
+## Stage 8.1–8.2 prototype (development branch)
+- Independent layered bedroom furniture with four palettes and awake front-rail suppression; static-photo sleep approximation.
+- Room-object hit targets for planting, watering, harvesting, fruit preparation, pouring and clearing dishes. Existing pet care and immediate room controls remain available.
+- Room object strip moved inside the room; PWA cache release advanced. No new photographic assets or production deployment.
+
+## Stage 8.3 — bedroom prototype
+- Created original daytime and nighttime bedroom SVG backgrounds with soft lighting, floor perspective, textile details and window scenery. Other rooms unchanged.
+- Added direct scene night-light toggle, fallback original art, corrected pressed state and bed palette, improved mattress/blanket shading.
+- Fixed tiny pet geometry on short landscape screens, guarded unknown tool IDs, expanded browser tests and fixed cache resource/missing count assertions.
+- Two new assets cached; no production merge or save schema change.
+
+## Stage 8.3–8.8 — development candidate
+- Added new kitchen, bathroom, playroom and garden SVG backdrops, joining day/night bedroom; integrated with fallback and offline caching.
+- Added direct tub tap and piano actions; distinguished selected furniture from toggle state, removed pet FX from global actions; water fill level changes visual.
+- Fixed sleep photo/outfit aspect mismatch, improved crown and outfit shading, introduced independent bounded fit tuning for 13 x 9 pet/item slots with backwards-compatible saves.
+- Added blanket/story/music motion poses, unsupported animation guard, gentler oscillator tones and distinct local speech rates. Larger action art and labels.
+- Updated unit, wardrobe, save, browser/offline regression scripts; added motion tests and non-deploying GitHub Actions QA. 639-clip local synthetic voice pack generated and decoded separately; not committed. No production merge. Stable release remains blocked.
+
+## Stage 9 release candidate preparation
+- Target hints now follow a fresh drag; clear drag source and highlights on cleanup; opening dialogs clears stale tools. Furniture animation failure cannot abort a successful action.
+- Scope cache names by application path to prevent preview/production cross-deletion. Existing legacy unscoped caches retained.
+- Build immutable voice-enabled overlay with per-file SHA-256, content fingerprint, full phrase coverage and MP3 header validation. CI tests overlay rather than source placeholder, including representative offline speech playback in all three languages, uploads candidate only on success; no auto-deployment.

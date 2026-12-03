@@ -1,0 +1,51 @@
+name: Stage tested Plush House RC files
+on:
+  push:
+    branches: ['plush-house/stage8-scene']
+    paths: ['.github/workflows/plush-house-stage9-stage-artifact.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: plush-house-stage9-release
+          run-id: '47226556257'
+          github-token: ${{ github.token }}
+          path: tested-rc
+      - name: Verify artifact and stage exact tested files
+        run: |
+          python - <<'PY'
+          import json, hashlib, pathlib, shutil
+          base=pathlib.Path('tested-rc')
+          m=json.loads((base/'RELEASE.json').read_text())
+          assert m['sourceCommit']=='3613ec38ca12aa3c1fb7f8b8c230c098c549ea04'
+          assert m['voiceClips']==639 and m['shellResources']==27
+          assert len(m['files'])==29
+          changed={'next/voice-pack.js','next/sw.js'}
+          seen=set()
+          for f in m['files']:
+              p=pathlib.PurePosixPath(f['path'])
+              assert not p.is_absolute() and '..' not in p.parts and str(p) not in seen
+              seen.add(str(p))
+              src=base/'plush-house'/p
+              assert hashlib.sha256(src.read_bytes()).hexdigest()==f['sha256'], str(p)
+              dst=pathlib.Path('plush-house')/p
+              if str(p) not in changed:
+                  assert dst.read_bytes()==src.read_bytes(), str(p)
+          assert changed <= seen
+          for p in changed:
+              shutil.copyfile(base/'plush-house'/p, pathlib.Path('plush-house')/p)
+          shutil.copyfile(base/'RELEASE.json','plush-house/next/RELEASE.json')
+          print(m['release'])
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add plush-house/next/voice-pack.js plush-house/next/sw.js plush-house/next/RELEASE.json
+          git commit -m 'Stage 9 RC: install exact CI-tested voice and worker assets'
+          git push origin HEAD:plush-house/stage8-scene

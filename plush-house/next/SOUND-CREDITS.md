@@ -9,3 +9,6 @@ Added 27 original procedural effect patterns and 37 additional phrase variants i
 
 ## Stage 5
 Eight original Web Audio piano notes using the existing effects channel; no recorded piano sample or new natural animal sound. One new localized success phrase; generator now targets 639 clips, not yet generated/committed. No listening validation.
+
+## Stage 8.6
+Existing animal recordings and credits retained; missing animal calls remain stylized oscillator tones, softened in volume and timbre. Local speech fallback now has profile-specific rates. Generated separate 639-clip synthetic eSpeak/LAME package from original phrases (RU/EN/RO x three presets); all clips decoded in Chromium, no subjective listening test. Package is not committed; repository CI generates the corresponding eSpeak/FFmpeg pack and exports artifact. No additional natural animal recording or voice actor audio added. Synthetic voices are development-quality.

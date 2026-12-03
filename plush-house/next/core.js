@@ -13,7 +13,7 @@ globalThis.PlushCore=(function createCore(){
     return {version:1,active,party,room:rooms.includes(s.room)?s.room:"food",lang:["ru","en","ro"].includes(s.lang)?s.lang:"ru",sound:s.sound!==false,voice:s.voice!==false,effects:s.effects!==false,music:s.music===true,faceMotion:s.faceMotion===true,volumes:Object.fromEntries(Object.entries({sound:65,voice:80,effects:45,music:22}).map(([k,d])=>[k,int(s.volumes?.[k],0,100,d)])),dark:legacy?!!s.care?.[active]?.dark:!!s.dark,
       care:Array.from({length:N},(_,i)=>care(s.care?.[i]||{},legacy)),
       stats:Array.from({length:N},(_,i)=>Array.from({length:4},(_,j)=>int(s.stats?.[i]?.[j],0,100,60))),
-      styles:Array.from({length:N},(_,i)=>({shirt:int(s.styles?.[i]?.shirt,0,9),hat:int(s.styles?.[i]?.hat,0,7),blanket:int(s.styles?.[i]?.blanket,0,7)})),
+      styles:Array.from({length:N},(_,i)=>({shirt:int(s.styles?.[i]?.shirt,0,9),hat:int(s.styles?.[i]?.hat,0,7),blanket:int(s.styles?.[i]?.blanket,0,7),shirtFit:Array.from({length:10},(_,j)=>j?int(s.styles?.[i]?.shirtFit?.[j],-2,2,0):0)})),
       decor:Object.fromEntries(rooms.map(r=>[r,int(s.decor?.[r],0,5)])),prep:Array.from({length:N},(_,i)=>int(s.prep?.[i],0,2)),cups:Array.from({length:N},(_,i)=>s.cups?.[i]===true),beds:Array.from({length:N},(_,i)=>int(s.beds?.[i],0,3)),bathLevel:int(s.bathLevel,0,3),tap:s.room==="bath"&&s.tap===true,plant:int(s.plant,0,3),games:Array.from({length:N},(_,i)=>({round:int(s.games?.[i]?.round,0,100000),wins:int(s.games?.[i]?.wins,0,100000)})),activities:Array.from({length:N},(_,i)=>globalThis.PlushGames?.normalizeBook(s.activities?.[i],i)??{}),stars:int(s.stars,0,100000)};
   };
   const allowed={food:["eat","drink","prepare","serve","pour","tidy"],bath:["water","soap","rinse","dry","brush","duck","tap","fill","drain","bubble"],play:["ball","dance","hug","blocks","train","car","piano","drum","balloon","draw"],sleep:["bed","cover","wake","light","bedStyle","story"],garden:["flower","butterfly","ball","hug","swing","sand","slide","plant","grow","harvest","picnic","walk"]};
@@ -38,10 +38,11 @@ globalThis.PlushCore=(function createCore(){
     if(a.type==="select")return ok(c.asleep?"sleeping":"select");
     if(a.type==="mini"){const G=globalThis.PlushGames;if(s.room!=="play"||c.asleep||!G||!G.ids.includes(a.game))return fail("invalid");const result=G.move(a.game,i,s.activities[i][a.game],a.turn,a.choice);if(!result)return fail("invalid");s.activities[i][a.game]=result.state;if(result.won){s.stars=Math.min(100000,s.stars+1);add(2,6)}return {...ok(result.event),performed:result.good}}
     if(a.type==="match"){if(s.room!=="play"||c.asleep||!Number.isInteger(a.choice)||a.choice<0||a.choice>2||a.round!==s.games[i].round)return fail("invalid");const g=s.games[i];if(a.choice!==gameTarget(g.round,i))return {...ok("tryAgain"),performed:false};if(g.round>=100000)return fail("invalid");g.round++;g.wins=Math.min(100000,g.wins+1);s.stars=Math.min(100000,s.stars+1);add(2,6);return ok("matchWin")}
+    if(a.type==="fitShirt"){const shirt=s.styles[i].shirt;if(!shirt||!Number.isInteger(a.value)||a.value< -2||a.value>2)return fail("invalid");s.styles[i].shirtFit[shirt]=a.value;return ok("fitShirt")}
     if(a.type==="outfit"){if(!["shirt","hat","blanket"].includes(a.key)||!Number.isInteger(a.value)||a.value<0||a.value>{shirt:9,hat:7,blanket:7}[a.key])return fail("invalid");s.styles[i][a.key]=a.value;return ok("dress")}
     const id=a.type==="act"&&typeof a.id==="string"?actionFor(s.room,a.id):null;if(!id)return fail("invalid");
     const deny=event=>({...ok(event),performed:false});
-    if(c.asleep&&id!=="wake"&&!["light","tap","fill","drain","tidy","bedStyle","story"].includes(id)&&!(s.room==="sleep"&&id==="cover"))return deny("sleeping");
+    if(c.asleep&&id!=="wake"&&!["light","tap","fill","drain","tidy","bedStyle","story","plant","grow","harvest","prepare","pour"].includes(id)&&!(s.room==="sleep"&&id==="cover"))return deny("sleeping");
     switch(id){
       case"eat":case"drink":if(a.id==="cup"){if(!s.cups[i])return deny("needPour");s.cups[i]=false}add(0,itemDefs[a.id]?.[2]??12);return ok(id);
       case"prepare":if(s.prep[i]>=2)return deny("readyServe");if(a.id==="mixFruit"&&s.prep[i]===0)return deny("needCut");if(a.id==="cutFruit"&&s.prep[i]===1)return deny("needMix");s.prep[i]++;return ok(s.prep[i]===2?"readyServe":"prepare");
