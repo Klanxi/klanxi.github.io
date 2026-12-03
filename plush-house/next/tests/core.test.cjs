@@ -25,3 +25,6 @@ for(let i=0;i<C.N;i++){
 }
 console.log(JSON.stringify({layouts,pets,status:'pass'}));
 
+
+for(let i=0;i<C.N;i++){let s=C.normalize({party:[i],active:i,room:"sleep",styles:[...Array.from({length:C.N},()=>({shirt:2,hat:3}))],care:Array.from({length:C.N},()=>({asleep:true,covered:true}))});const before=JSON.stringify(s.styles);s=C.reduce(s,{type:"room",room:"bath"}).state;assert(!s.care[i].asleep&&!s.care[i].covered);assert.equal(JSON.stringify(s.styles),before);assert(s.care[(i+1)%C.N].asleep);s=C.normalize({...s,care:Array.from({length:C.N},()=>({asleep:true,covered:true}))});assert(!s.care[i].asleep);s=C.reduce(s,{type:"join",pet:(i+1)%C.N}).state;assert(!s.care[(i+1)%C.N].asleep);assert.equal(C.reduce(s,{type:"act",id:"water",pet:i}).event,"water")}
+console.log("bath wake and wardrobe preservation: 13 pets pass");
