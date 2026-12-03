@@ -87,7 +87,7 @@ dialog{width:min(640px,94vw);max-height:85dvh;overflow:auto;border:4px solid whi
 
 /* Stage 8.3: bedroom background and independent physical furniture controls. */
 #art .scene-backdrop{display:block;width:100%;height:100%;object-fit:cover;object-position:center bottom}
-.room[data-room="sleep"].dark #art:has(.scene-backdrop){filter:none}
+.room[data-room="sleep"].dark #art{filter:none}
 .room[data-room="sleep"] #objects .room-object{background:#fff9eeec;box-shadow:0 3px 9px #533a4029}
 .room[data-room="sleep"] #objects [data-group="night"][aria-pressed=true]{background:#ffedbd;border-color:#e0b775}
 .room[data-room="sleep"] #objects [data-group="night"][aria-pressed=false]{background:#e4ddec;border-color:#b7aac9}
