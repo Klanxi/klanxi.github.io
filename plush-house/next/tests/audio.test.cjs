@@ -24,6 +24,9 @@ async function audioTests(create,assert){
  bad.env.speechSynthesis.speak=u=>bad.utterances.push(u);check(b.voice("repeat",0,"ru","missing"),"initial speech");b.apply({voice:false,music:true});check(!b.inspect().duck,"mute cancels speech");b.apply({voice:true,music:true});check(b.voice("repeat",0,"ru","missing"),"unmute resets dedup");
  check(!b.effect("constructor")&&!b.effect("toString"),"prototype effect keys rejected");check(!b.animal("0")&&!b.animal(-1)&&!b.animal(13),"invalid pet ids");check(!b.voice("hello",0,"xx","missing"),"invalid language");
  const before=b.inspect().room;b.setRoom("constructor");check(b.inspect().room===before,"invalid room ignored");b.stopAll();check(bad.timers.size===0,"all timers cleaned after failure");
+ const m=fake(),music=create(m.env);music.apply({});
+ for(let i=0;i<8;i++){check(music.note(i),"piano key "+i);await flush();check(music.inspect().channels.effects.nodes===1,"one active piano note")}
+ check(!music.note(-1)&&!music.note(8)&&!music.note("1"),"invalid piano notes");music.apply({effects:false});check(!music.note(0)&&music.inspect().channels.effects.nodes===0,"piano honors mute");music.stopAll();
  return checks;
 }
 audioTests(globalThis.PlushAudio.create,assert).then(checks=>console.log(JSON.stringify({checks,status:'pass'}))).catch(e=>{console.error(e);process.exitCode=1});
