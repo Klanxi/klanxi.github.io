@@ -1,0 +1,7 @@
+'use strict';
+(function(){const C=globalThis.PlushCore,W=globalThis.PlushWardrobe,A=globalThis.PlushAssets,$=id=>document.getElementById(id),names={shirt:['Без одежды','Платье','Футболка','Пижама','Комбинезон','Куртка','Свитер','Матроска','Фартук','Плащ'],hat:['Без украшений','Бант','Корона','Шапочка','Колпак','Цветок','Панама','Бабочка']};
+const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n};
+function draw(key){const root=$('matrix'),count=names[key].length;root.replaceChildren();root.style.setProperty('--cols',count);const header=el('div','qa-row');for(const name of names[key])header.append(el('div','qa-head',name));root.append(header);
+for(let i=0;i<C.N;i++){const row=el('div','qa-row');for(let n=0;n<count;n++){const cell=el('div','qa-card'+(n===0?' qa-ref':''));cell.dataset.pet=i;cell.dataset.item=n;const sprite=el('div','sprite');sprite.style.width=156*C.sizes[i][0]/C.sizes[i][1]+'px';const im=el('img','original');im.src=A.sprites[i];im.alt=A.names[i][0];sprite.append(im);W.render(sprite,i,{shirt:0,hat:0,[key]:n},C.sizes,globalThis.PLUSH_CLOTHES,globalThis.PLUSH_FIT_V07);cell.append(sprite,el('span','',A.names[i][0]+' · '+names[key][n]));row.append(cell)}root.append(row)}
+$('shirts').setAttribute('aria-pressed',String(key==='shirt'));$('hats').setAttribute('aria-pressed',String(key==='hat'));$('status').textContent=C.N*(count-1)+' сочетаний + '+C.N+' эталонов';}
+$('shirts').onclick=()=>draw('shirt');$('hats').onclick=()=>draw('hat');draw('shirt');})();
