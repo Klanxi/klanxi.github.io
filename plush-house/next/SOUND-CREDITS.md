@@ -1,0 +1,2 @@
+# Sound credits
+Existing recordings in ../animal-audio.js are reused where available (cat, dog, pig). See ../SOUND-CREDITS.md for the original attribution; no new recording or external sound source was added. All other toy sounds are simple Web Audio oscillator fallbacks with distinct frequencies, not authentic animal recordings. Speech uses the device's local speech synthesis voices when available; language/voice availability depends on device. Playback audibility and quality require actual listening tests.
