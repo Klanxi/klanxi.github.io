@@ -10,7 +10,7 @@ globalThis.PlushCore=(function createCore(){
     const candidates=Array.isArray(s.party)?s.party:Array.isArray(s.friends)?s.friends:[];
     const party=[...new Set([...(legacy?[active,...candidates]:candidates),active].filter(valid))].slice(0,3);
     if(!party.includes(active))party[party.length-1]=active;
-    return {version:1,active,party,room:rooms.includes(s.room)?s.room:"food",lang:["ru","en","ro"].includes(s.lang)?s.lang:"ru",sound:s.sound!==false,voice:s.voice!==false,dark:legacy?!!s.care?.[active]?.dark:!!s.dark,
+    return {version:1,active,party,room:rooms.includes(s.room)?s.room:"food",lang:["ru","en","ro"].includes(s.lang)?s.lang:"ru",sound:s.sound!==false,voice:s.voice!==false,effects:s.effects!==false,music:s.music===true,volumes:Object.fromEntries(Object.entries({sound:65,voice:80,effects:45,music:22}).map(([k,d])=>[k,int(s.volumes?.[k],0,100,d)])),dark:legacy?!!s.care?.[active]?.dark:!!s.dark,
       care:Array.from({length:N},(_,i)=>care(s.care?.[i]||{},legacy)),
       stats:Array.from({length:N},(_,i)=>Array.from({length:4},(_,j)=>int(s.stats?.[i]?.[j],0,100,60))),
       styles:Array.from({length:N},(_,i)=>({shirt:int(s.styles?.[i]?.shirt,0,9),hat:int(s.styles?.[i]?.hat,0,7),blanket:int(s.styles?.[i]?.blanket,0,7)})),
@@ -21,7 +21,8 @@ globalThis.PlushCore=(function createCore(){
     const s=normalize(current),a=action||{},i=valid(a.pet)?a.pet:s.active, c=s.care[i], fail=event=>({state:current,event,changed:false,pet:i}), ok=event=>({state:s,event,changed:true,pet:i}), add=(j,n)=>s.stats[i][j]=Math.min(100,s.stats[i][j]+n);
     if(a.type==="room"){if(!rooms.includes(a.room))return fail("invalid");s.room=a.room;return ok("room")}
     if(a.type==="lang"){if(!["ru","en","ro"].includes(a.lang))return fail("invalid");s.lang=a.lang;return ok("lang")}
-    if(a.type==="toggle"){if(!["sound","voice"].includes(a.key))return fail("invalid");s[a.key]=!s[a.key];return ok("toggle")}
+    if(a.type==="toggle"){if(!["sound","voice","effects","music"].includes(a.key))return fail("invalid");s[a.key]=!s[a.key];return ok("toggle")}
+    if(a.type==="volume"){if(!["sound","voice","effects","music"].includes(a.key)||!Number.isInteger(a.value)||a.value<0||a.value>100)return fail("invalid");s.volumes[a.key]=a.value;return ok("volume")}
     if(a.type==="join"){if(!valid(a.pet))return fail("invalid");if(s.party.includes(i)){s.active=i;return ok("select")}if(s.party.length===3)return fail("full");s.party.push(i);s.active=i;return ok("join")}
     if(a.type==="leave"){if(!valid(a.pet)||!s.party.includes(i)||s.party.length===1)return fail("keep");s.party=s.party.filter(p=>p!==i);if(s.active===i)s.active=s.party[0];return ok("leave")}
     if((a.pet!==undefined&&!valid(a.pet))||!s.party.includes(i))return fail("invalid");
