@@ -14,7 +14,7 @@ globalThis.PlushCore=(function createCore(){
       care:Array.from({length:N},(_,i)=>care(s.care?.[i]||{},legacy)),
       stats:Array.from({length:N},(_,i)=>Array.from({length:4},(_,j)=>int(s.stats?.[i]?.[j],0,100,60))),
       styles:Array.from({length:N},(_,i)=>({shirt:int(s.styles?.[i]?.shirt,0,9),hat:int(s.styles?.[i]?.hat,0,7),blanket:int(s.styles?.[i]?.blanket,0,7)})),
-      decor:Object.fromEntries(rooms.map(r=>[r,int(s.decor?.[r],0,5)])),prep:Array.from({length:N},(_,i)=>int(s.prep?.[i],0,2)),cups:Array.from({length:N},(_,i)=>!!s.cups?.[i]),beds:Array.from({length:N},(_,i)=>int(s.beds?.[i],0,3)),bathLevel:int(s.bathLevel,0,3),tap:!!s.tap,plant:int(s.plant,0,3),games:Array.from({length:N},(_,i)=>({round:int(s.games?.[i]?.round,0,100000),wins:int(s.games?.[i]?.wins,0,100000)})),stars:int(s.stars,0,100000)};
+      decor:Object.fromEntries(rooms.map(r=>[r,int(s.decor?.[r],0,5)])),prep:Array.from({length:N},(_,i)=>int(s.prep?.[i],0,2)),cups:Array.from({length:N},(_,i)=>!!s.cups?.[i]),beds:Array.from({length:N},(_,i)=>int(s.beds?.[i],0,3)),bathLevel:int(s.bathLevel,0,3),tap:s.room==="bath"&&!!s.tap,plant:int(s.plant,0,3),games:Array.from({length:N},(_,i)=>({round:int(s.games?.[i]?.round,0,100000),wins:int(s.games?.[i]?.wins,0,100000)})),stars:int(s.stars,0,100000)};
   };
   const allowed={food:["eat","drink","prepare","serve","pour","tidy"],bath:["water","soap","rinse","dry","brush","duck","tap","fill","drain","bubble"],play:["ball","dance","hug","blocks","train","car","piano","drum","balloon","draw"],sleep:["bed","cover","wake","light","bedStyle","story"],garden:["flower","butterfly","ball","hug","swing","sand","slide","plant","grow","harvest","picnic","walk"]};
   // Item ids are validated by the reducer; action ids remain valid for older callers.
@@ -26,8 +26,8 @@ globalThis.PlushCore=(function createCore(){
   function actionFor(room,id){const def=Object.prototype.hasOwnProperty.call(itemDefs,id)?itemDefs[id]:null;return def?(def[0]===room?def[1]:null):allowed[room]?.includes(id)||id==="wake"?id:null}
   function gameTarget(round,pet){return (round+pet*2)%3}
   function reduce(current,action){
-    const s=normalize(current),a=action||{},i=valid(a.pet)?a.pet:s.active, c=s.care[i], fail=event=>({state:current,event,changed:false,pet:i}), ok=event=>({state:s,event,changed:true,pet:i}), add=(j,n)=>s.stats[i][j]=Math.min(100,s.stats[i][j]+n);
-    if(a.type==="room"){if(!rooms.includes(a.room))return fail("invalid");s.room=a.room;return ok("room")}
+    const s=normalize(current),a=action||{},i=valid(a.pet)?a.pet:s.active, c=s.care[i], fail=event=>({state:current,event,changed:false,performed:false,pet:i}), ok=event=>({state:s,event,changed:true,performed:true,pet:i}), add=(j,n)=>s.stats[i][j]=Math.min(100,s.stats[i][j]+n);
+    if(a.type==="room"){if(!rooms.includes(a.room))return fail("invalid");if(s.room==="bath"&&a.room!=="bath")s.tap=false;s.room=a.room;return ok("room")}
     if(a.type==="lang"){if(!["ru","en","ro"].includes(a.lang))return fail("invalid");s.lang=a.lang;return ok("lang")}
     if(a.type==="toggle"){if(!["sound","voice","effects","music"].includes(a.key))return fail("invalid");s[a.key]=!s[a.key];return ok("toggle")}
     if(a.type==="volume"){if(!["sound","voice","effects","music"].includes(a.key)||!Number.isInteger(a.value)||a.value<0||a.value>100)return fail("invalid");s.volumes[a.key]=a.value;return ok("volume")}
@@ -36,11 +36,11 @@ globalThis.PlushCore=(function createCore(){
     if((a.pet!==undefined&&!valid(a.pet))||!s.party.includes(i))return fail("invalid");
     s.active=i;
     if(a.type==="select")return ok(c.asleep?"sleeping":"select");
-    if(a.type==="match"){if(s.room!=="play"||c.asleep||!Number.isInteger(a.choice)||a.choice<0||a.choice>2||a.round!==s.games[i].round)return fail("invalid");const g=s.games[i];if(a.choice!==gameTarget(g.round,i))return ok("tryAgain");if(g.round>=100000)return fail("invalid");g.round++;g.wins=Math.min(100000,g.wins+1);s.stars=Math.min(100000,s.stars+1);add(2,6);return ok("matchWin")}
+    if(a.type==="match"){if(s.room!=="play"||c.asleep||!Number.isInteger(a.choice)||a.choice<0||a.choice>2||a.round!==s.games[i].round)return fail("invalid");const g=s.games[i];if(a.choice!==gameTarget(g.round,i))return {...ok("tryAgain"),performed:false};if(g.round>=100000)return fail("invalid");g.round++;g.wins=Math.min(100000,g.wins+1);s.stars=Math.min(100000,s.stars+1);add(2,6);return ok("matchWin")}
     if(a.type==="outfit"){if(!["shirt","hat","blanket"].includes(a.key)||!Number.isInteger(a.value)||a.value<0||a.value>{shirt:9,hat:7,blanket:7}[a.key])return fail("invalid");s.styles[i][a.key]=a.value;return ok("dress")}
     const id=a.type==="act"&&typeof a.id==="string"?actionFor(s.room,a.id):null;if(!id)return fail("invalid");
-    const deny=event=>ok(event);
-    if(c.asleep&&id!=="wake"&&!["light","tap","fill","drain","tidy","bedStyle"].includes(id)&&!(s.room==="sleep"&&id==="cover"))return deny("sleeping");
+    const deny=event=>({...ok(event),performed:false});
+    if(c.asleep&&id!=="wake"&&!["light","tap","fill","drain","tidy","bedStyle","story"].includes(id)&&!(s.room==="sleep"&&id==="cover"))return deny("sleeping");
     switch(id){
       case"eat":case"drink":if(a.id==="cup"){if(!s.cups[i])return deny("needPour");s.cups[i]=false}add(0,itemDefs[a.id]?.[2]??12);return ok(id);
       case"prepare":if(s.prep[i]>=2)return deny("readyServe");if(a.id==="mixFruit"&&s.prep[i]===0)return deny("needCut");if(a.id==="cutFruit"&&s.prep[i]===1)return deny("needMix");s.prep[i]++;return ok(s.prep[i]===2?"readyServe":"prepare");
@@ -59,6 +59,7 @@ globalThis.PlushCore=(function createCore(){
       case"cover":c.covered=!c.covered;return ok(c.covered?"cover":"uncover");
       case"wake":if(!c.asleep)return deny("awake");c.asleep=false;c.covered=false;add(3,10);return ok("wake");
       case"light":s.dark=!s.dark;return ok("light");
+      case"story":return ok("story");
       case"bedStyle":s.beds[i]=(s.beds[i]+1)%4;return ok("bedStyle");
       case"plant":if(s.plant!==0)return deny("alreadyPlant");s.plant=1;return ok("plant");
       case"grow":if(s.plant===0)return deny("needPlant");if(s.plant===3)return deny("readyHarvest");s.plant++;return ok(s.plant===3?"readyHarvest":"grow");
