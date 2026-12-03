@@ -1,11 +1,11 @@
 {
-  "release": "stage9-rc-touch-91b",
+  "release": "stage9-rc-bath-92",
   "voiceClips": 639,
   "shellResources": 27,
   "baseTestedRelease": "stage9-rc-697bdf6c66a25d9f",
   "baseTestedSource": "3613ec38ca12aa3c1fb7f8b8c230c098c549ea04",
-  "hotfix": "Direct actions and immediate bath; document-level drag handling",
-  "qaStatus": "hotfix browser regression pending",
+  "hotfix": "Automatic bath wake, outfit hidden only in tub, wider bath, compact controls",
+  "qaStatus": "core regression passed; browser validation pending",
   "baseVoiceSHA256": "ce2420b4adc2672ecd0d8eb97205ecc5363efc27d38210e258323ec64c9ff3c9",
-  "hotfixEntry": "touch-91.html"
+  "hotfixEntry": "bath-92.html"
 }
