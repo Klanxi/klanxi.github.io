@@ -1,0 +1,26 @@
+'use strict';
+// Bump RELEASE whenever a shell dependency changes. No skipWaiting: old
+// clients stay on their matching cached shell until they close.
+const RELEASE="stage7-preview-1";
+const PREFIX="plush-house-next-shell-";
+const CACHE=PREFIX+RELEASE;
+const BASE=new URL("./",self.location.href);
+const paths=["index.html","style.css","manifest.webmanifest","icon.svg","games.js","core.js","original-assets.js","../wardrobe-assets.js","../fit-assets-v07.js","../animal-audio.js","wardrobe.js","motion.js","voice-pack.js","audio.js","rooms.js","props.js","games-ui.js","rig.js","save.js","offline.js","app.js"];
+const urls=paths.map(p=>new URL(p,BASE).href), known=new Set(urls);
+const index=new URL("index.html",BASE).href;
+self.addEventListener("install",event=>event.waitUntil((async()=>{
+ const cache=await caches.open(CACHE);
+ try{await cache.addAll(urls.map(url=>new Request(url,{cache:"reload",credentials:"same-origin"})))}catch(error){await caches.delete(CACHE);throw error}
+})()));
+self.addEventListener("activate",event=>event.waitUntil((async()=>{
+ for(const name of await caches.keys())if(name.startsWith(PREFIX)&&name!==CACHE)await caches.delete(name);
+ await self.clients.claim();
+})()));
+self.addEventListener("fetch",event=>{
+ const request=event.request;if(request.method!=="GET")return;
+ const url=new URL(request.url);if(url.origin!==BASE.origin)return;
+ const navigation=request.mode==="navigate"&&(url.pathname===BASE.pathname||url.pathname===new URL(index).pathname);
+ if(!navigation&&!known.has(url.href))return;
+ event.respondWith((async()=>{const cache=await caches.open(CACHE),key=navigation?index:url.href;const hit=await cache.match(key);return hit||fetch(request)})());
+});
+self.addEventListener("message",event=>{if(event.data?.type!=="PLUSH_CACHE_STATUS"||!event.ports[0])return;event.waitUntil((async()=>{try{const cache=await caches.open(CACHE),hits=await Promise.all(urls.map(url=>cache.match(url)));event.ports[0].postMessage({release:RELEASE,ready:hits.every(Boolean),count:hits.filter(Boolean).length,total:urls.length})}catch{event.ports[0].postMessage({ready:false})}})())});
