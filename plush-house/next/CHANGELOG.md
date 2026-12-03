@@ -34,3 +34,7 @@
 ## Next Core — Stage 6
 - Fixed blocked next choice after memory mismatch, missing new-game win reaction, stale speech event handling, small-screen piano keys and size/color confounding. Added per-pet breathing amplitudes.
 - Introduced optional experimental photo-texture face rig: 13 profiles, 26 eye regions and 12 muzzle regions, actual audio lifecycle-driven speaking state. Off by default pending real photographic visual approval. Added comparison page and tests. No independent limb assets or phoneme lip-sync.
+
+## Next Core — Stage 7
+- Fixed late TTS callback after synchronous failure and incomplete facial patch readiness. Added safe save manager, previous-valid backup, legacy migration protection, explicit JSON export/import confirmation, storage warnings and conflict detection.
+- Added scoped PWA manifest, original SVG icon, versioned service-worker shell (21 resources), offline cache status and failed-install cleanup. Main unchanged. 42 save and 60 simulated cache assertions passed; 197 audio assertions and all prior pure suites passed. Real HTTP/offline test written, not executed because Chromium localhost navigation is blocked. No stable release claim.
