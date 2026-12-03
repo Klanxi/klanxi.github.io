@@ -1,10 +1,10 @@
 'use strict';
 // Bump RELEASE whenever a shell dependency changes. No skipWaiting: old
 // clients stay on their matching cached shell until they close.
-const RELEASE="stage8-all-rooms-preview-4";
-const PREFIX="plush-house-next-shell-";
-const CACHE=PREFIX+RELEASE;
+const RELEASE="stage9-rc-source-1";
 const BASE=new URL("./",self.location.href);
+const PREFIX="plush-house-next-shell-"+encodeURIComponent(BASE.pathname)+"-";
+const CACHE=PREFIX+RELEASE;
 const paths=["index.html","style.css","bedroom.svg","bedroom-night.svg","kitchen.svg","bathroom.svg","playroom.svg","garden.svg","manifest.webmanifest","icon.svg","games.js","core.js","original-assets.js","../wardrobe-assets.js","../fit-assets-v07.js","../animal-audio.js","wardrobe.js","motion.js","voice-pack.js","audio.js","rooms.js","props.js","games-ui.js","rig.js","save.js","offline.js","app.js"];
 const urls=paths.map(p=>new URL(p,BASE).href), known=new Set(urls);
 const index=new URL("index.html",BASE).href;
