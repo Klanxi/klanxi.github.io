@@ -1,7 +1,7 @@
 'use strict';
 // Bump RELEASE whenever a shell dependency changes. No skipWaiting: old
 // clients stay on their matching cached shell until they close.
-const RELEASE="stage9-rc-697bdf6c66a25d9f";
+const RELEASE="stage9-rc-touch-91";
 const BASE=new URL("./",self.location.href);
 const PREFIX="plush-house-next-shell-"+encodeURIComponent(BASE.pathname)+"-";
 const CACHE=PREFIX+RELEASE;
