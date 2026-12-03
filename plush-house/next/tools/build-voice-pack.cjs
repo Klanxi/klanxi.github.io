@@ -3,11 +3,12 @@
 // Requires Node, eSpeak (or eSpeak NG), and FFmpeg with libmp3lame.
 const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),{spawnSync}=require('node:child_process');
 const root=path.resolve(__dirname,'..'),target=process.argv[2]||path.join(root,'voice-pack.js');
-const app=fs.readFileSync(path.join(root,'app.js'),'utf8'),start=app.indexOf('const phrases='),end=app.indexOf('const shirts=',start);
+const app=fs.readFileSync(path.join(root,'app.js'),'utf8'),start=app.indexOf('const phrases='),end=app.indexOf('\nfor(const [id,data] of Object.entries(R.items))',start);
 if(start<0||end<0)throw Error('Phrase table not found');
 // Read only the project's own literal phrase table; never execute downloaded code.
 const raw=app.slice(start,end).replace(/^const phrases=/,'').trim().replace(/;$/,'');
 const vm=require('node:vm'),phrases=vm.runInNewContext('('+raw+')',{tr:(...args)=>args},{timeout:1000});
+require('../rooms.js');for(const [id,line] of Object.entries(globalThis.PlushRooms.phrases))phrases[id]=[line];
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'plush-voice-')),pack={},variants=[{pitch:43,speed:146},{pitch:58,speed:151},{pitch:75,speed:157}],langs=['ru','en','ro'];
 let count=0,bytes=0;
 function run(cmd,args){const r=spawnSync(cmd,args,{encoding:'utf8'});if(r.status!==0)throw Error(cmd+': '+(r.stderr||r.error||r.status));return r}
