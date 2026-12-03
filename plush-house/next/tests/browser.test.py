@@ -31,7 +31,7 @@ with sync_playwright() as pw:
    page.set_content(html);page.add_style_tag(content=(p/'next/style.css').read_text())
    page.evaluate("""(stored)=>{const m=new Map(Object.entries(stored||{}));Object.defineProperty(window,'localStorage',{configurable:true,value:{getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,String(v)),removeItem:k=>m.delete(k)}})}""",stored)
    page.evaluate("""()=>{window.oscStarts=0;const f=AudioContext.prototype.createOscillator;AudioContext.prototype.createOscillator=function(){const n=f.call(this),start=n.start;n.start=function(...a){window.oscStarts++;return start.apply(this,a)};return n}}""")
-   for f in ['next/core.js','next/original-assets.js','wardrobe-assets.js','fit-assets-v07.js','animal-audio.js','next/wardrobe.js','next/motion.js','next/voice-pack.js','next/audio.js','next/rooms.js','next/app.js']:page.add_script_tag(content=(p/f).read_text())
+   for f in ['next/games.js','next/core.js','next/original-assets.js','wardrobe-assets.js','fit-assets-v07.js','animal-audio.js','next/wardrobe.js','next/motion.js','next/voice-pack.js','next/audio.js','next/rooms.js','next/props.js','next/games-ui.js','next/app.js']:page.add_script_tag(content=(p/f).read_text())
   else:
    page.add_init_script("""window.oscStarts=0;const f=AudioContext.prototype.createOscillator;AudioContext.prototype.createOscillator=function(){const n=f.call(this),start=n.start;n.start=function(...a){window.oscStarts++;return start.apply(this,a)};return n}""")
    page.goto(url)
