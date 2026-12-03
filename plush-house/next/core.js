@@ -1,7 +1,7 @@
 'use strict';
 globalThis.PlushCore=(function createCore(){
   const N=13, rooms=["food","bath","play","sleep","garden"], sizes=[[233,369],[235,369],[216,383],[233,365],[237,360],[237,352],[251,353],[231,340],[244,350],[266,346],[425,375],[291,374],[306,392]];
-  const valid=i=>Number.isInteger(i)&&i>=0&&i<N, clamp=(v,a,b,d=a)=>Number.isFinite(Number(v))?Math.max(a,Math.min(b,Number(v))):d;
+  const valid=i=>Number.isInteger(i)&&i>=0&&i<N, clamp=(v,a,b,d=a)=>v!=null&&v!==""&&Number.isFinite(Number(v))?Math.max(a,Math.min(b,Number(v))):d;
   const int=(v,a,b,d=a)=>Math.round(clamp(v,a,b,d));
   const care=(c={},legacy=false)=>{const foam=int(legacy?Math.ceil(Number(c.foam||0)/8):c.foam,0,3);return {foam,wet:!!c.wet||foam>0,clean:!!c.clean&&foam===0,asleep:!!c.asleep,covered:!!c.covered}};
   const normalize=(s={},legacy=false)=>{
@@ -45,9 +45,9 @@ globalThis.PlushCore=(function createCore(){
       default:add(2,8);return ok(a.id);
     }
   }
-  function layout(width,height,party){
+  function layout(width,height,party,topAllowance=0){
     const w=Math.max(1,width),h=Math.max(1,height), gap=12,pad=16,ratio=party.map(i=>sizes[i][0]/sizes[i][1]);
-    const maxH=Math.max(40,Math.min(340,h-92)),minH=Math.min(maxH,party.length>1?190:220);
+    const maxH=Math.max(40,Math.min(340,(h-72)/(1+Math.max(0,Math.min(.17,Number(topAllowance)||0))))),minH=Math.min(maxH,party.length>1?190:220);
     const fit=(w-pad*2-gap*(party.length-1))/ratio.reduce((a,b)=>a+b,0);
     const petHeight=Math.min(maxH,Math.max(minH,fit));
     const widths=ratio.map(r=>r*petHeight),stageWidth=Math.max(w,pad*2+gap*(party.length-1)+widths.reduce((a,b)=>a+b,0));
