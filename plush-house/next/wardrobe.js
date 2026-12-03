@@ -19,10 +19,11 @@ globalThis.PlushWardrobe=(function(){
     let garment=null,accessory=null;
     if(valid(style?.shirt,10)&&style.shirt>0){
       const [share,length,warp]=cuts[style.shirt-1],d=dims[style.shirt-1];
-      const native=d[0]/d[1]/ratio,maxW=Math.min(2*Math.min(cx,100-cx),waist*share),maxH=(hem-y)*length;
+      const raw=style.shirtFit?.[style.shirt],tune=Number.isInteger(raw)?Math.max(-2,Math.min(2,raw)):0,collar=y-tune*1.5;
+      const native=d[0]/d[1]/ratio,maxW=Math.min(2*Math.min(cx,100-cx),waist*share*(1+tune*.06)),maxH=(hem-collar)*length;
       // Use the available torso width while bounding physical aspect distortion.
       const w=Math.min(maxW,maxH*native*(1+warp)),h=Math.min(maxH,w/(native*(1-warp)));
-      garment={x:cx-w/2,y,w,h,neck:y,hem,shoulder,warp,holes:masks[i]||[]};
+      garment={x:cx-w/2,y:collar,w,h,neck:collar,hem,shoulder,warp,holes:masks[i]||[]};
     }
     if(valid(style?.hat,8)&&style.hat>0){
       const a=assets?.hats?.[style.hat-1];if(a&&a.w>0&&a.h>0){
