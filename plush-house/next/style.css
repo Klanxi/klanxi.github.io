@@ -120,3 +120,24 @@ dialog{width:min(640px,94vw);max-height:85dvh;overflow:auto;border:4px solid whi
 #actions button.drag-source{opacity:.62;outline:2px solid #7954aa}
 #actions button:not([data-draggable="true"]){touch-action:manipulation}
 @media(prefers-reduced-motion:reduce){.pet-target.drop-ready{outline-style:solid}}
+
+/* RC 9.1: physical bathing area and direct child-friendly controls */
+.room[data-room="bath"] #objects{display:none}
+.room[data-room="bath"] #viewport{top:49px;left:0}
+.pet-tub,.tub-front{position:absolute;pointer-events:none}
+.pet-tub[hidden],.tub-front[hidden]{display:none}
+.pet-tub{inset:48% 0 0;z-index:0}
+.tub-back{position:absolute;inset:4% -3% 3%;border:3px solid #fffaf5;border-radius:48% 48% 27% 27%/35% 35% 38% 38%;background:linear-gradient(165deg,#e5eff1,#a8cad1 58%,#91b4c0);box-shadow:0 5px 9px #516d7950,inset 0 2px 6px #fff}
+.tub-water{position:absolute;top:13%;left:4%;right:4%;height:27%;border-radius:50%;background:linear-gradient(160deg,#effbff,#a9dced);opacity:0}
+.pet-tub[data-level="1"] .tub-water{opacity:.5}.pet-tub[data-level="2"] .tub-water{opacity:.8}.pet-tub[data-level="3"] .tub-water{opacity:1}
+.tub-tap{position:absolute;width:21%;height:30%;left:1%;top:-15%;border:5px solid #a5b6bb;border-bottom:0;border-radius:14px 14px 0 0;box-shadow:inset 2px 0 #eaf5f8}
+.tub-stream{position:absolute;top:14%;left:18%;width:8%;height:37%;border-radius:9px;background:repeating-linear-gradient(90deg,#a1e5f8 0 3px,#dcf8ff 3px 5px);opacity:0}
+.pet-tub[data-tap="true"] .tub-stream{opacity:.88}
+.in-tub .sprite{scale:.91;translate:0 -8%;transform-origin:50% 100%}
+.tub-front{z-index:2;left:-3%;right:-3%;bottom:0;height:18%;border:2px solid #fff;border-radius:15% 15% 35% 35%/24% 24% 68% 68%;background:linear-gradient(165deg,#fff,#f1e6df 58%,#c9b9b0);box-shadow:0 4px 5px #4f626336,inset 0 4px 0 #fff9}
+.room[data-room="bath"]~#actions{grid-template-columns:repeat(auto-fit,minmax(65px,1fr))}
+#actions [data-draggable="true"]{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#actions [data-draggable="true"] *{pointer-events:none}
+.drag-ghost{z-index:2147483000;pointer-events:none;user-select:none}
+@media(max-width:600px){.room{height:clamp(350px,48dvh,470px)}#actions button{min-height:54px}#actions .tool-picture{height:32px;width:42px}.room[data-room="bath"]~#actions{grid-template-columns:repeat(6,minmax(0,1fr))}.room[data-room="bath"]~#actions button{min-width:0;padding:2px;font-size:10px}.room[data-room="bath"]~#actions strong{font-size:10px}}
+@media(max-height:550px) and (orientation:landscape){.room[data-room="bath"]{height:375px}}
