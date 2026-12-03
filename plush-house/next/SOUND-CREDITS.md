@@ -6,3 +6,6 @@ Preserved the original cat/dog/pig recordings and their original credits in ../S
 
 ## Stage 4
 Added 27 original procedural effect patterns and 37 additional phrase variants in rooms.js. The generator now covers 70 variants in three languages and three presets (630 expected files), but the expanded voice pack has NOT been generated or committed; older 297-clip archive is partial. Existing recordings, licenses and local fallback are unchanged. No new natural animal recordings, no listening validation.
+
+## Stage 5
+Eight original Web Audio piano notes using the existing effects channel; no recorded piano sample or new natural animal sound. One new localized success phrase; generator now targets 639 clips, not yet generated/committed. No listening validation.
