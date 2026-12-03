@@ -3,3 +3,6 @@ Existing recordings in ../animal-audio.js are reused where available (cat, dog, 
 
 ## Stage 3
 Preserved the original cat/dog/pig recordings and their original credits in ../SOUND-CREDITS.md (including pig CC BY-SA 3.0). All newly implemented tones, action effects and room music motifs are original procedural synthesis. Other pet profiles remain stylized synthesized effects, not real animal calls. Offline voice pack generated from the project's own phrases with eSpeak and FFmpeg; 33 phrase variants, RU/EN/RO, three presets. The individual profiles use playback rate variation. Synthetic development audio, not voice actors. The generated pack is provided separately; voice-pack.js in GitHub is an empty placeholder until installation. No additional external recording was added. Subjective audio quality and pronunciation not verified by listening.
+
+## Stage 4
+Added 27 original procedural effect patterns and 37 additional phrase variants in rooms.js. The generator now covers 70 variants in three languages and three presets (630 expected files), but the expanded voice pack has NOT been generated or committed; older 297-clip archive is partial. Existing recordings, licenses and local fallback are unchanged. No new natural animal recordings, no listening validation.
