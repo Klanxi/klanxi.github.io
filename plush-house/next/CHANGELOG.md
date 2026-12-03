@@ -43,3 +43,9 @@
 - Independent layered bedroom furniture with four palettes and awake front-rail suppression; static-photo sleep approximation.
 - Room-object hit targets for planting, watering, harvesting, fruit preparation, pouring and clearing dishes. Existing pet care and immediate room controls remain available.
 - Room object strip moved inside the room; PWA cache release advanced. No new photographic assets or production deployment.
+
+## Stage 8.3 — bedroom prototype
+- Created original daytime and nighttime bedroom SVG backgrounds with soft lighting, floor perspective, textile details and window scenery. Other rooms unchanged.
+- Added direct scene night-light toggle, fallback original art, corrected pressed state and bed palette, improved mattress/blanket shading.
+- Fixed tiny pet geometry on short landscape screens, guarded unknown tool IDs, expanded browser tests and fixed cache resource/missing count assertions.
+- Two new assets cached; no production merge or save schema change.
