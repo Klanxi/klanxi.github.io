@@ -16,6 +16,9 @@ function roomTests(C,R,assert){
   check(s.games[j].round===0&&s.games[i].wins===9,"games independent");check(!go({type:"match",pet:99,round:0,choice:0}).changed,"invalid pet");check(!go({type:"act",pet:i,id:"constructor"}).changed,"prototype key rejected");
   check(JSON.stringify(C.normalize(JSON.parse(JSON.stringify(s))))===JSON.stringify(s),"roundtrip");petSequences++;
  }
+ for(const [room,groups] of Object.entries(R.groups))for(const [group,,,ids] of groups)for(const id of ids){const target=R.objectTarget(id);if(target){check(target===group,"object belongs to group");check(!R.canTarget(id,"pet"),"no pet targeting "+id);check(R.canTarget(id,"object",group),"correct object "+id);check(!R.canTarget(id,"object","wrong"),"wrong object "+id);}else if(!R.globalActions.has(id)&&!["draw","gameHub","matchGame"].includes(id)){check(R.canTarget(id,"pet"),"pet tool "+id);check(!R.canTarget(id,"object",group),"pet tool not object "+id);}}
+ for(let i=0;i<C.N;i++){let s=C.normalize({party:[i],active:i,room:"garden",care:Array.from({length:C.N},()=>({asleep:true}))});for(const id of ["plant","grow","grow","harvest"]){const r=C.reduce(s,{type:"act",id,pet:i});check(r.performed,"garden independent of sleeping pet "+id);s=r.state;check(s.care[i].asleep,"garden does not wake pet");}check(s.plant===0&&s.stars===1,"one harvest with sleeping pet");}
+ check(!R.objectTarget("constructor"),"prototype safe");
  return {checks,items,petSequences};
 }
 console.log(JSON.stringify({...roomTests(globalThis.PlushCore,globalThis.PlushRooms,assert),status:'pass'}));
