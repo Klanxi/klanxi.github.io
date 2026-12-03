@@ -24,3 +24,9 @@
 - Fixed failed-speech watchdog cleanup and speech mute/re-enable, invalid audio IDs, repeat bath reward, wet/foamy sleep, running faucet on room exit, and success effects on denied actions.
 - Added five grouped room catalogs (58 mapped tool slots plus matching game), item-specific food, recipe/cup sequencing, bath water level, per-pet bed colors, story, shared garden progression, shape matching and free drawing. Added mouth-anchored food effects and drag-point care particles, 27 extra procedural effects, 37 new localized phrase variants. Old voice pack now reported as partial; generator supports all 70 variants.
 - Actual Chromium regression found reduced size on 320x568 (118 px), corrected to 188 px. Compact header and tray preserve accessibility. Still draft, not full fidelity to 0.8 or master specification.
+
+## Next Core — Stage 5
+- Reviewed 0.8 mini-game catalog; added/recovered seven prior activity concepts, retained legacy matching/drawing, and added size, stacking, photo puzzle, hiding, sorting and coloring. Twelve gallery entries. Ten modes use validated saved progress per pet; free play piano/coloring are unscored.
+- Fixed invalid boolean saves, sleeping-with-wet-state restoration, invalid room/art keys, pointer capture cleanup, stale mini-game callbacks and puzzle aspect ratio.
+- Added 15 original illustrated furniture controls and 40 SVG tool/food assets; state-dependent artwork and shared drag/reaction images. These are original vector illustrations, not photographic objects or animated scene furniture.
+- 33,490 mini-game logical assertions / 1,560 completed rounds / 5,304 transitions, 2,481 mock-node UI checks / 780 renders; 178 audio assertions. Existing suites pass. New real-browser scenarios written, not run. Remain draft.
