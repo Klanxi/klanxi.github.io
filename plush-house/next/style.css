@@ -68,7 +68,7 @@ dialog{width:min(640px,94vw);max-height:85dvh;overflow:auto;border:4px solid whi
 .pet.in-bedroom.sleeping .sprite{inset:12% 4% 7%;width:92%;height:81%;rotate:-5deg;transform-origin:50% 70%}
 .pet.in-bedroom.sleeping .bed-cover .blanket{height:36%}
 /* Stage 8.2 prototype: reserve an object zone inside the scene without shrinking pets. */
-.room{height:clamp(380px,calc(53dvh + 80px),610px)}
+.room{height:clamp(450px,calc(53dvh + 80px),610px)}
 #viewport{top:129px}
 #feedback{max-height:42px;overflow:auto;pointer-events:auto}
 #objects{position:absolute;top:52px;left:6px;right:6px;z-index:4;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-columns:none;gap:5px;align-items:center}
@@ -76,5 +76,22 @@ dialog{width:min(640px,94vw);max-height:85dvh;overflow:auto;border:4px solid whi
 #objects .furniture-picture{height:43px;max-width:100%;object-fit:contain}
 #objects .room-object strong{font-size:clamp(10px,1.3vw,13px);overflow-wrap:anywhere;line-height:1.1}
 #objects .room-object.drop-ready{outline:3px dashed #7954aa;outline-offset:1px;background:#fff0bf}
-@media(max-width:420px){.room{height:clamp(420px,calc(52dvh + 80px),500px)}}
-@media(max-height:550px) and (orientation:landscape){.room{height:clamp(285px,calc(48dvh + 80px),380px)}}
+@media(max-width:420px){.room{height:clamp(450px,calc(52dvh + 80px),530px)}}
+@media(max-height:550px) and (orientation:landscape){
+ .room{height:clamp(375px,75dvh,420px)}
+ #viewport{top:49px;left:132px}
+ #objects{top:49px;bottom:23px;left:6px;right:auto;width:120px;grid-auto-flow:row;grid-template-columns:1fr;grid-auto-rows:minmax(44px,1fr)}
+ #objects .room-object{height:auto;min-height:44px;flex-direction:row}
+ #objects .furniture-picture{width:42px;height:39px;flex:none}
+}
+
+/* Stage 8.3: bedroom background and independent physical furniture controls. */
+#art .scene-backdrop{display:block;width:100%;height:100%;object-fit:cover;object-position:center bottom}
+.room[data-room="sleep"].dark #art:has(.scene-backdrop){filter:none}
+.room[data-room="sleep"] #objects .room-object{background:#fff9eeec;box-shadow:0 3px 9px #533a4029}
+.room[data-room="sleep"] #objects [data-group="night"][aria-pressed=true]{background:#ffedbd;border-color:#e0b775}
+.room[data-room="sleep"] #objects [data-group="night"][aria-pressed=false]{background:#e4ddec;border-color:#b7aac9}
+.room[data-room="sleep"] .bed-headboard{background:linear-gradient(125deg,var(--wood-light),var(--wood) 72%);box-shadow:inset 0 0 0 3px #fff5e84d,inset 0 -4px 8px #6a4a3c23}
+.room[data-room="sleep"] .bed-mattress{background:repeating-linear-gradient(0deg,#ffffff26 0 1px,transparent 1px 5px),linear-gradient(165deg,#fffdf7,var(--linen));box-shadow:0 4px 0 var(--wood),0 6px 0 var(--wood-dark)}
+.room[data-room="sleep"] .bed-cover .blanket{background-image:radial-gradient(circle,#fff5de 2px,transparent 3px),repeating-linear-gradient(90deg,#ffffff10 0 1px,transparent 1px 4px),linear-gradient(140deg,#ffffff35,#68568425);background-size:17px 17px,100% 100%,100% 100%}
+@media(min-width:650px) and (min-height:551px){.room[data-room="sleep"] #objects{grid-template-columns:116px 116px;grid-auto-columns:auto;justify-content:space-between;left:14px;right:14px}}
