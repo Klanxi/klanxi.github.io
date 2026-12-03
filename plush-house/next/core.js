@@ -3,7 +3,7 @@ globalThis.PlushCore=(function createCore(){
   const N=13, rooms=["food","bath","play","sleep","garden"], sizes=[[233,369],[235,369],[216,383],[233,365],[237,360],[237,352],[251,353],[231,340],[244,350],[266,346],[425,375],[291,374],[306,392]];
   const valid=i=>Number.isInteger(i)&&i>=0&&i<N, clamp=(v,a,b,d=a)=>(typeof v==="number"||typeof v==="string"&&v.trim()!=="")&&Number.isFinite(Number(v))?Math.max(a,Math.min(b,Number(v))):d;
   const int=(v,a,b,d=a)=>Math.round(clamp(v,a,b,d));
-  const care=(c={},legacy=false)=>{const foam=int(legacy?Math.ceil(Number(c.foam||0)/8):c.foam,0,3);return {foam,wet:!!c.wet||foam>0,clean:!!c.clean&&foam===0,asleep:!!c.asleep,covered:!!c.covered}};
+  const care=(c={},legacy=false)=>{const foam=int(legacy?Math.ceil(Number(c.foam||0)/8):c.foam,0,3);return {foam,wet:!!c.wet||foam>0,clean:!!c.clean&&foam===0,washed:foam===0&&!!c.wet&&(typeof c.washed==="boolean"?c.washed:!!c.clean),asleep:!!c.asleep,covered:!!c.covered}};
   const normalize=(s={},legacy=false)=>{
     if(!s||typeof s!=="object")s={};
     const active=valid(s.active)?s.active:valid(s.pet)?s.pet:0;
@@ -14,9 +14,17 @@ globalThis.PlushCore=(function createCore(){
       care:Array.from({length:N},(_,i)=>care(s.care?.[i]||{},legacy)),
       stats:Array.from({length:N},(_,i)=>Array.from({length:4},(_,j)=>int(s.stats?.[i]?.[j],0,100,60))),
       styles:Array.from({length:N},(_,i)=>({shirt:int(s.styles?.[i]?.shirt,0,9),hat:int(s.styles?.[i]?.hat,0,7),blanket:int(s.styles?.[i]?.blanket,0,7)})),
-      decor:Object.fromEntries(rooms.map(r=>[r,int(s.decor?.[r],0,5)])),stars:int(s.stars,0,100000)};
+      decor:Object.fromEntries(rooms.map(r=>[r,int(s.decor?.[r],0,5)])),prep:Array.from({length:N},(_,i)=>int(s.prep?.[i],0,2)),beds:Array.from({length:N},(_,i)=>int(s.beds?.[i],0,3)),bathLevel:int(s.bathLevel,0,3),tap:!!s.tap,plant:int(s.plant,0,3),games:Array.from({length:N},(_,i)=>({round:int(s.games?.[i]?.round,0,100000),wins:int(s.games?.[i]?.wins,0,100000)})),stars:int(s.stars,0,100000)};
   };
-  const allowed={food:["eat","drink"],bath:["water","soap","rinse","dry","brush","duck"],play:["ball","dance","hug"],sleep:["bed","cover","wake","light"],garden:["flower","butterfly","ball","hug"]};
+  const allowed={food:["eat","drink","prepare","serve","pour","tidy"],bath:["water","soap","rinse","dry","brush","duck","tap","fill","drain","bubble"],play:["ball","dance","hug","blocks","train","car","piano","drum","balloon","draw"],sleep:["bed","cover","wake","light","bedStyle","story"],garden:["flower","butterfly","ball","hug","swing","sand","slide","plant","grow","harvest","picnic","walk"]};
+  // Item ids are validated by the reducer; action ids remain valid for older callers.
+  const itemDefs={
+    apple:["food","eat",10],banana:["food","eat",12],berry:["food","eat",8],carrot:["food","eat",10],bread:["food","eat",12],cheese:["food","eat",14],porridge:["food","eat",16],cookie:["food","eat",8],juice:["food","drink",10],milk:["food","drink",12],tea:["food","drink",8],
+    cutFruit:["food","prepare"],mixFruit:["food","prepare"],fruitBowl:["food","serve"],jug:["food","pour"],spoon:["food","eat",12],dishes:["food","tidy"],
+    faucet:["bath","tap"],tubFill:["bath","fill"],tubDrain:["bath","drain"],shampoo:["bath","soap"],sponge:["bath","soap"],shower:["bath","rinse"],towel:["bath","dry"],hairdryer:["bath","dry"],comb:["bath","brush"],bubbles:["bath","bubble"]
+  };
+  function actionFor(room,id){const def=Object.hasOwn(itemDefs,id)?itemDefs[id]:null;return def?(def[0]===room?def[1]:null):allowed[room]?.includes(id)||id==="wake"?id:null}
+  function gameTarget(round,pet){return (round+pet*2)%3}
   function reduce(current,action){
     const s=normalize(current),a=action||{},i=valid(a.pet)?a.pet:s.active, c=s.care[i], fail=event=>({state:current,event,changed:false,pet:i}), ok=event=>({state:s,event,changed:true,pet:i}), add=(j,n)=>s.stats[i][j]=Math.min(100,s.stats[i][j]+n);
     if(a.type==="room"){if(!rooms.includes(a.room))return fail("invalid");s.room=a.room;return ok("room")}
@@ -28,22 +36,35 @@ globalThis.PlushCore=(function createCore(){
     if((a.pet!==undefined&&!valid(a.pet))||!s.party.includes(i))return fail("invalid");
     s.active=i;
     if(a.type==="select")return ok(c.asleep?"sleeping":"select");
+    if(a.type==="match"){if(s.room!=="play"||c.asleep||!Number.isInteger(a.choice)||a.choice<0||a.choice>2||a.round!==s.games[i].round)return fail("invalid");const g=s.games[i];if(a.choice!==gameTarget(g.round,i))return ok("tryAgain");if(g.round>=100000)return fail("invalid");g.round++;g.wins=Math.min(100000,g.wins+1);s.stars=Math.min(100000,s.stars+1);add(2,6);return ok("matchWin")}
     if(a.type==="outfit"){if(!["shirt","hat","blanket"].includes(a.key)||!Number.isInteger(a.value)||a.value<0||a.value>{shirt:9,hat:7,blanket:7}[a.key])return fail("invalid");s.styles[i][a.key]=a.value;return ok("dress")}
-    if(a.type!=="act"||(!allowed[s.room].includes(a.id)&&a.id!=="wake"))return fail("invalid");
+    const id=a.type==="act"&&typeof a.id==="string"?actionFor(s.room,a.id):null;if(!id)return fail("invalid");
     const deny=event=>ok(event);
-    if(c.asleep&&a.id!=="wake"&&!(s.room==="sleep"&&["cover","light"].includes(a.id)))return deny("sleeping");
-    switch(a.id){
-      case"eat":case"drink":add(0,12);return ok(a.id);
-      case"water":c.wet=true;return ok("water");
-      case"soap":if(!c.wet)return deny("needWater");c.foam=Math.min(3,c.foam+1);c.clean=false;return ok("soap");
-      case"rinse":if(!c.foam)return deny(c.wet?"needDry":"needSoap");c.foam--;c.wet=true;if(!c.foam){c.clean=true;return ok("rinsed")}return ok("rinse");
-      case"dry":if(c.foam)return deny("needRinse");if(!c.wet)return deny("alreadyDry");c.wet=false;add(1,c.clean?25:5);return ok("dry");
+    if(c.asleep&&id!=="wake"&&!["light","tap","fill","drain","tidy","bedStyle"].includes(id)&&!(s.room==="sleep"&&id==="cover"))return deny("sleeping");
+    switch(id){
+      case"eat":case"drink":add(0,itemDefs[a.id]?.[2]??12);return ok(id);
+      case"prepare":if(s.prep[i]>=2)return deny("readyServe");s.prep[i]++;return ok(s.prep[i]===2?"readyServe":"prepare");
+      case"serve":if(s.prep[i]!==2)return deny("needPrepare");s.prep[i]=0;add(0,18);return ok("eat");
+      case"pour":add(0,8);return ok("drink");
+      case"tidy":return ok("tidy");
+      case"tap":s.tap=!s.tap;return ok(s.tap?"tapOn":"tapOff");
+      case"fill":if(s.bathLevel===3)return deny("tubFull");s.tap=true;s.bathLevel++;return ok("fill");
+      case"drain":s.bathLevel=0;s.tap=false;return ok("drain");
+      case"water":if(!c.wet)c.washed=false;c.wet=true;return ok("water");
+      case"soap":if(!c.wet)return deny("needWater");c.foam=Math.min(3,c.foam+1);c.clean=false;c.washed=false;return ok("soap");
+      case"rinse":if(!c.foam)return deny(c.wet?"needDry":"needSoap");c.foam--;c.wet=true;if(!c.foam){c.clean=true;c.washed=true;return ok("rinsed")}return ok("rinse");
+      case"dry":if(c.foam)return deny("needRinse");if(!c.wet)return deny("alreadyDry");c.wet=false;add(1,c.washed?25:5);c.washed=false;return ok("dry");
       case"brush":if(c.wet||c.foam)return deny(c.foam?"needRinse":"needDry");add(1,8);return ok("brush");
-      case"bed":if(c.asleep)return deny("sleeping");c.asleep=true;add(3,12);return ok("bed");
+      case"bed":if(c.asleep)return deny("sleeping");if(c.foam)return deny("needRinse");if(c.wet)return deny("needDry");c.asleep=true;add(3,12);return ok("bed");
       case"cover":c.covered=!c.covered;return ok(c.covered?"cover":"uncover");
       case"wake":if(!c.asleep)return deny("awake");c.asleep=false;c.covered=false;add(3,10);return ok("wake");
       case"light":s.dark=!s.dark;return ok("light");
-      default:add(2,8);return ok(a.id);
+      case"bedStyle":s.beds[i]=(s.beds[i]+1)%4;return ok("bedStyle");
+      case"plant":if(s.plant!==0)return deny("alreadyPlant");s.plant=1;return ok("plant");
+      case"grow":if(s.plant===0)return deny("needPlant");if(s.plant===3)return deny("readyHarvest");s.plant++;return ok(s.plant===3?"readyHarvest":"grow");
+      case"harvest":if(s.plant!==3)return deny(s.plant?"needGrow":"needPlant");s.plant=0;add(2,12);s.stars=Math.min(100000,s.stars+1);return ok("harvest");
+      case"picnic":add(0,10);add(2,5);return ok("eat");
+      default:add(2,8);return ok(id);
     }
   }
   function layout(width,height,party,topAllowance=0){
@@ -54,5 +75,5 @@ globalThis.PlushCore=(function createCore(){
     const widths=ratio.map(r=>r*petHeight),stageWidth=Math.max(w,pad*2+gap*(party.length-1)+widths.reduce((a,b)=>a+b,0));
     return {petHeight,widths,stageWidth,gap,pad};
   }
-  return {N,rooms,sizes,normalize,reduce,layout,allowed};
+  return {N,rooms,sizes,normalize,reduce,layout,allowed,itemDefs,actionFor,gameTarget};
 })();
