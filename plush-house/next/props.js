@@ -58,8 +58,8 @@ globalThis.PlushProps=(function(){
  train:()=>panel(14,40,40,29,"#e9a7ae")+panel(59,26,49,43,"#9ccbbb")+panel(66,13,19,17,"#8f9dbb")+ellipse(34,73,11,9,"#857a8d")+ellipse(77,73,11,9,"#857a8d")+ellipse(102,73,10,9,"#857a8d"),
  piano:()=>pictures.musical(),bed: s=>pictures.bedroom(s),bedStyle:s=>pictures.bedroom(s),light:s=>pictures.night(s),plant:s=>pictures.gardenPlants(s),grow:s=>pictures.gardenPlants(s),harvest:s=>pictures.gardenPlants({...s,plant:3})
  };
- function itemSvg(id,state={}){const f=tools[id];return typeof f==="function"?wrap(f(state)):null}
+ function itemSvg(id,state={}){const f=Object.prototype.hasOwnProperty.call(tools,id)?tools[id]:null;return typeof f==="function"?wrap(f(state)):null}
  function wrap(body){return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 90"><ellipse cx="64" cy="83" rx="51" ry="5" fill="#806b6a" opacity=".12"/>'+body+'</svg>')}
- function svg(id,state={},selected=false){const f=pictures[id];if(typeof f!=="function")return null;const markup='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 90"><ellipse cx="64" cy="83" rx="51" ry="5" fill="#806b6a" opacity=".12"/>'+f(state,selected)+'</svg>';return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(markup)}
+ function svg(id,state={},selected=false){const f=Object.prototype.hasOwnProperty.call(pictures,id)?pictures[id]:null;if(typeof f!=="function")return null;const markup='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 90"><ellipse cx="64" cy="83" rx="51" ry="5" fill="#806b6a" opacity=".12"/>'+f(state,selected)+'</svg>';return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(markup)}
  return {svg,itemSvg,ids:Object.keys(pictures),itemIds:Object.keys(tools)};
 })();
