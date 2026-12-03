@@ -17,7 +17,7 @@ async function workerTests(source,html,manifest,assert,URL){
  for(const p of m.urls)check((await x.request(p))?.kind==="cached","cached "+p);check(x.fetches.length===0,"no network");
  for(const p of ["../","/index.html","https://third.test/a.js","unknown.js"])check(await x.request(p,"GET","navigate")===null,"ignored "+p);check(await x.request("core.js","POST")===null,"ignore POST");
  const ready=await x.status();check(ready.ready&&ready.count===23&&ready.total===23,"ready");
- x.stores.get(m.CACHE).delete(url("rig.js"));const missing=await x.status();check(!missing.ready&&missing.count===20,"missing");check((await x.request("rig.js")).kind==="network","fallback");
+ x.stores.get(m.CACHE).delete(url("rig.js"));const missing=await x.status();check(!missing.ready&&missing.count===22,"missing");check((await x.request("rig.js")).kind==="network","fallback");
  const bad=fixture(true);let rejected=false;try{await bad.life("install")}catch{rejected=true}check(rejected&&!bad.stores.has(bad.meta.CACHE),"failed install cleanup");check(bad.claimed()===0,"no activation");return checks
 }
 workerTests(read('sw.js'),read('index.html'),read('manifest.webmanifest'),assert,URL).then(checks=>console.log(JSON.stringify({checks,status:'pass',environment:'simulated service worker events/cache'}))).catch(e=>{console.error(e);process.exitCode=1});
