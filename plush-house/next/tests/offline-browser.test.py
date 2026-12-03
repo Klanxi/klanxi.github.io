@@ -34,7 +34,7 @@ try:
         page.locator("#nav [data-id='garden']").click()
         page.locator("#objects [data-group='gardenPlants']").click()
         page.locator("#actions [data-id='plant']").click()
-        page.locator(".pet.active .pet-target").click()
+        page.locator("#objects [data-group='gardenPlants']").click()
         saved=page.evaluate("(k)=>JSON.parse(localStorage.getItem(k))",key)
         check(saved["plant"]==1,"plant saved")
         check(page.evaluate("(k)=>!!localStorage.getItem(k+'-backup')",key),"backup present")
@@ -45,8 +45,11 @@ try:
         check(page.locator("#nav [data-id='garden']").get_attribute("aria-pressed")=="true","offline room restored")
         page.locator("#objects [data-group='gardenPlants']").click()
         page.locator("#actions [data-id='grow']").click()
-        page.locator(".pet.active .pet-target").click()
+        page.locator("#objects [data-group='gardenPlants']").click()
         check(page.evaluate("(k)=>JSON.parse(localStorage.getItem(k)).plant",key)==2,"offline interaction works")
+        for room in ("food","bath","play","sleep","garden"):
+            page.locator(f"#nav [data-id='{room}']").click()
+            check(page.locator("#art .scene-backdrop").evaluate("(im)=>im.decode().then(()=>im.naturalWidth>0)"),"offline backdrop "+room)
         page.locator("#settings").click()
         with page.expect_download() as download:
             page.get_by_role("button",name="Скачать прогресс",exact=True).click()
