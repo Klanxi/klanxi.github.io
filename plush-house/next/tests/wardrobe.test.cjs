@@ -3,6 +3,7 @@ const assert=require('node:assert/strict');require('../core.js');require('../war
 const C=globalThis.PlushCore,W=globalThis.PlushWardrobe;
 const assets={hats:[[240,189],[240,199],[238,240],[240,194],[240,173],[240,166],[240,151]].map(([w,h])=>({w,h}))};
 let garments=0,hats=0,combinations=0,clearance=0;
+assert(W.hatSource(2,assets).startsWith("data:image/svg+xml"));
 for(let i=0;i<13;i++){
  const ratio=C.sizes[i][0]/C.sizes[i][1];
  for(let shirt=1;shirt<=9;shirt++){
