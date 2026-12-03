@@ -12,7 +12,7 @@ async function workerTests(source,html,manifest,assert,URL){
  const x=fixture(),m=x.meta;check(m.urls.length===27&&new Set(m.urls).size===27,"shell count");
  for(const [,p] of html.matchAll(/(?:src|href)="([^"]+)"/g))check(m.urls.includes(url(p)),"dependency "+p);
  const man=JSON.parse(manifest);check(man.scope==="./"&&man.start_url==="./","scope");check(man.icons.every(i=>m.urls.includes(url(i.src))),"icon");
- await x.life("install");check(x.stores.get(m.CACHE).size===27,"installed");x.stores.set(m.PREFIX+"old",new Map());x.stores.set("unrelated",new Map());await x.life("activate");check(x.deleted.includes(m.PREFIX+"old")&&x.stores.has("unrelated"),"cache isolation");check(x.claimed()===1,"claim");
+ await x.life("install");check(x.stores.get(m.CACHE).size===27,"installed");x.stores.set(m.PREFIX+"old",new Map());x.stores.set("unrelated",new Map());const otherScope=m.PREFIX.replace(encodeURIComponent("/plush-house/next/"),encodeURIComponent("/preview/next/"))+"other";x.stores.set(otherScope,new Map());await x.life("activate");check(otherScope!==m.PREFIX+"other"&&x.stores.has(otherScope),"other game scope protected");check(x.deleted.includes(m.PREFIX+"old")&&x.stores.has("unrelated"),"cache isolation");check(x.claimed()===1,"claim");
  for(const p of ["./","index.html?v=7"])check((await x.request(p,"GET","navigate")).url===m.index,"navigation");
  for(const p of m.urls)check((await x.request(p))?.kind==="cached","cached "+p);check(x.fetches.length===0,"no network");
  for(const p of ["../","/index.html","https://third.test/a.js","unknown.js"])check(await x.request(p,"GET","navigate")===null,"ignored "+p);check(await x.request("core.js","POST")===null,"ignore POST");
