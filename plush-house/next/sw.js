@@ -23,4 +23,4 @@ self.addEventListener("fetch",event=>{
  if(!navigation&&!known.has(url.href))return;
  event.respondWith((async()=>{const cache=await caches.open(CACHE),key=navigation?index:url.href;const hit=await cache.match(key);return hit||fetch(request)})());
 });
-self.addEventListener("message",event=>{if(event.data?.type!=="PLUSH_CACHE_STATUS"||!event.ports[0])return;event.waitUntil((async()=>{try{const cache=await caches.open(CACHE),hits=await Promise.all(urls.map(url=>cache.match(url)));event.ports[0].postMessage({release:RELEASE,ready:hits.every(Boolean),count:hits.filter(Boolean).length,total:urls.length})}catch{event.ports[0].postMessage({ready:false})}})())});
+self.addEventListener("message",event=>{if(event.data?.type!=="PLUSH_CACHE_STATUS"||!event.ports?.[0])return;event.waitUntil((async()=>{try{const cache=await caches.open(CACHE),hits=await Promise.all(urls.map(url=>cache.match(url)));event.ports[0].postMessage({release:RELEASE,ready:hits.every(Boolean),count:hits.filter(Boolean).length,total:urls.length})}catch{event.ports[0].postMessage({ready:false})}})())});
