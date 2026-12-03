@@ -1,14 +1,14 @@
 'use strict';
 // Bump RELEASE whenever a shell dependency changes. No skipWaiting: old
 // clients stay on their matching cached shell until they close.
-const RELEASE="stage9-rc-touch-91b";
+const RELEASE="stage9-rc-bath-92";
 const BASE=new URL("./",self.location.href);
 const PREFIX="plush-house-next-shell-"+encodeURIComponent(BASE.pathname)+"-";
 const CACHE=PREFIX+RELEASE;
 const paths=["index.html","style.css","bedroom.svg","bedroom-night.svg","kitchen.svg","bathroom.svg","playroom.svg","garden.svg","manifest.webmanifest","icon.svg","games.js","core.js","original-assets.js","../wardrobe-assets.js","../fit-assets-v07.js","../animal-audio.js","wardrobe.js","motion.js","voice-pack.js","audio.js","rooms.js","props.js","games-ui.js","rig.js","save.js","offline.js","app.js"];
 const urls=paths.map(p=>new URL(p,BASE).href), known=new Set(urls);
 const index=new URL("index.html",BASE).href;
-const touchEntry=new URL("touch-91.html",BASE).pathname;
+const entries=new Set(["touch-91.html","bath-92.html"].map(p=>new URL(p,BASE).pathname));
 self.addEventListener("install",event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
  try{await cache.addAll(urls.map(url=>new Request(url,{cache:"reload",credentials:"same-origin"})))}catch(error){await caches.delete(CACHE);throw error}
@@ -20,8 +20,8 @@ self.addEventListener("activate",event=>event.waitUntil((async()=>{
 self.addEventListener("fetch",event=>{
  const request=event.request;if(request.method!=="GET")return;
  const url=new URL(request.url);if(url.origin!==BASE.origin)return;
- const navigation=request.mode==="navigate"&&(url.pathname===BASE.pathname||url.pathname===new URL(index).pathname||url.pathname===touchEntry);
- const assetKey=url.search==="?rev=91b"&&["app.js","style.css"].some(p=>new URL(p,BASE).pathname===url.pathname)?url.origin+url.pathname:url.href;
+ const navigation=request.mode==="navigate"&&(url.pathname===BASE.pathname||url.pathname===new URL(index).pathname||entries.has(url.pathname));
+ const assetKey=["?rev=91b","?rev=92"].includes(url.search)&&["app.js","style.css","core.js"].some(p=>new URL(p,BASE).pathname===url.pathname)?url.origin+url.pathname:url.href;
  if(!navigation&&!known.has(assetKey))return;
  event.respondWith((async()=>{const cache=await caches.open(CACHE),key=navigation?index:assetKey;const hit=await cache.match(key);return hit||fetch(request)})());
 });
