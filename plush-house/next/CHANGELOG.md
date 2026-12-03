@@ -38,3 +38,8 @@
 ## Next Core — Stage 7
 - Fixed late TTS callback after synchronous failure and incomplete facial patch readiness. Added safe save manager, previous-valid backup, legacy migration protection, explicit JSON export/import confirmation, storage warnings and conflict detection.
 - Added scoped PWA manifest, original SVG icon, versioned service-worker shell (21 resources), offline cache status and failed-install cleanup. Main unchanged. 42 save and 60 simulated cache assertions passed; 197 audio assertions and all prior pure suites passed. Real HTTP/offline test written, not executed because Chromium localhost navigation is blocked. No stable release claim.
+
+## Stage 8.1–8.2 prototype (development branch)
+- Independent layered bedroom furniture with four palettes and awake front-rail suppression; static-photo sleep approximation.
+- Room-object hit targets for planting, watering, harvesting, fruit preparation, pouring and clearing dishes. Existing pet care and immediate room controls remain available.
+- Room object strip moved inside the room; PWA cache release advanced. No new photographic assets or production deployment.
