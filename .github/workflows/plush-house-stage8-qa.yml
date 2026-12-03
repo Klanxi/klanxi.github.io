@@ -1,0 +1,55 @@
+name: Plush House Stage 8 QA
+on:
+  push:
+    branches: ['plush-house/stage8-scene']
+    paths: ['plush-house/**', '.github/workflows/plush-house-stage8-qa.yml']
+  pull_request:
+    branches: [main]
+    paths: ['plush-house/**', '.github/workflows/plush-house-stage8-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Core and component regression
+        run: |
+          set -e
+          for test in plush-house/next/tests/*.test.cjs; do
+            echo "Running $test"
+            node "$test"
+          done
+      - name: Install audio tools and Chromium
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y espeak-ng ffmpeg
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Build all local speech profiles
+        run: |
+          node plush-house/next/tools/build-voice-pack.cjs
+          node -e "require('./plush-house/next/voice-pack.js');const p=globalThis.PLUSH_VOICE_PACK;const n=Object.values(p).flatMap(Object.values).flat().length;if(n!==639)throw Error('voice clips '+n);console.log(n+' voice clips')"
+      - name: Real browser and offline regressions
+        env:
+          PLUSH_SCREENSHOTS: qa-screens
+        run: |
+          python plush-house/next/tests/browser.test.py
+          python plush-house/next/tests/offline-browser.test.py
+      - name: Upload generated local voice pack and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: plush-house-stage8-qa
+          path: |
+            plush-house/next/voice-pack.js
+            qa-screens/
+          if-no-files-found: warn
