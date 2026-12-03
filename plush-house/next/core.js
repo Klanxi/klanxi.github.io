@@ -10,7 +10,7 @@ globalThis.PlushCore=(function createCore(){
     const candidates=Array.isArray(s.party)?s.party:Array.isArray(s.friends)?s.friends:[];
     const party=[...new Set([...(legacy?[active,...candidates]:candidates),active].filter(valid))].slice(0,3);
     if(!party.includes(active))party[party.length-1]=active;
-    return {version:1,active,party,room:rooms.includes(s.room)?s.room:"food",lang:["ru","en","ro"].includes(s.lang)?s.lang:"ru",sound:s.sound!==false,voice:s.voice!==false,dark:!!s.dark,
+    return {version:1,active,party,room:rooms.includes(s.room)?s.room:"food",lang:["ru","en","ro"].includes(s.lang)?s.lang:"ru",sound:s.sound!==false,voice:s.voice!==false,dark:legacy?!!s.care?.[active]?.dark:!!s.dark,
       care:Array.from({length:N},(_,i)=>care(s.care?.[i]||{},legacy)),
       stats:Array.from({length:N},(_,i)=>Array.from({length:4},(_,j)=>int(s.stats?.[i]?.[j],0,100,60))),
       styles:Array.from({length:N},(_,i)=>({shirt:int(s.styles?.[i]?.shirt,0,9),hat:int(s.styles?.[i]?.hat,0,7),blanket:int(s.styles?.[i]?.blanket,0,7)})),
@@ -24,7 +24,7 @@ globalThis.PlushCore=(function createCore(){
     if(a.type==="toggle"){if(!["sound","voice"].includes(a.key))return fail("invalid");s[a.key]=!s[a.key];return ok("toggle")}
     if(a.type==="join"){if(!valid(a.pet))return fail("invalid");if(s.party.includes(i)){s.active=i;return ok("select")}if(s.party.length===3)return fail("full");s.party.push(i);s.active=i;return ok("join")}
     if(a.type==="leave"){if(!s.party.includes(i)||s.party.length===1)return fail("keep");s.party=s.party.filter(p=>p!==i);if(s.active===i)s.active=s.party[0];return ok("leave")}
-    if(!s.party.includes(i))return fail("invalid");
+    if((a.pet!==undefined&&!valid(a.pet))||!s.party.includes(i))return fail("invalid");
     s.active=i;
     if(a.type==="select")return ok("select");
     if(a.type==="outfit"){if(!["shirt","hat","blanket"].includes(a.key)||!Number.isInteger(a.value)||a.value<0||a.value>{shirt:9,hat:7,blanket:7}[a.key])return fail("invalid");s.styles[i][a.key]=a.value;return ok("dress")}
