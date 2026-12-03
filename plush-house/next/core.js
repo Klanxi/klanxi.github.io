@@ -41,7 +41,7 @@ globalThis.PlushCore=(function createCore(){
     if(a.type==="outfit"){if(!["shirt","hat","blanket"].includes(a.key)||!Number.isInteger(a.value)||a.value<0||a.value>{shirt:9,hat:7,blanket:7}[a.key])return fail("invalid");s.styles[i][a.key]=a.value;return ok("dress")}
     const id=a.type==="act"&&typeof a.id==="string"?actionFor(s.room,a.id):null;if(!id)return fail("invalid");
     const deny=event=>({...ok(event),performed:false});
-    if(c.asleep&&id!=="wake"&&!["light","tap","fill","drain","tidy","bedStyle","story"].includes(id)&&!(s.room==="sleep"&&id==="cover"))return deny("sleeping");
+    if(c.asleep&&id!=="wake"&&!["light","tap","fill","drain","tidy","bedStyle","story","plant","grow","harvest","prepare","pour"].includes(id)&&!(s.room==="sleep"&&id==="cover"))return deny("sleeping");
     switch(id){
       case"eat":case"drink":if(a.id==="cup"){if(!s.cups[i])return deny("needPour");s.cups[i]=false}add(0,itemDefs[a.id]?.[2]??12);return ok(id);
       case"prepare":if(s.prep[i]>=2)return deny("readyServe");if(a.id==="mixFruit"&&s.prep[i]===0)return deny("needCut");if(a.id==="cutFruit"&&s.prep[i]===1)return deny("needMix");s.prep[i]++;return ok(s.prep[i]===2?"readyServe":"prepare");
