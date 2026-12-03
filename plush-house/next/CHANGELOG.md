@@ -8,3 +8,9 @@
 - Local speech voices only; existing cat/dog/pig recordings and 13 simple oscillator fallbacks.
 - Three UI languages, separate save key and migration.
 - No production changes. Not feature-complete: mini-games, detailed room interactions, richer animation, music, PWA and comprehensive asset QA remain.
+
+## Next Core — Stage 2
+- Fixed full-scene DOM churn, lost focus, interrupted reactions, duplicate-speech suppression across pets, invalid saved values, night-light interaction and wake access in other rooms.
+- Recalibrated clothing using source photos, retained paw masks for hippo, koala and penguin, constrained unicorn headgear outside its horn zone and reserved vertical space for hats.
+- Added 8 live blanket previews, individual idle timing and event-specific whole-sprite reactions.
+- Added contact sheet for all 208 individual outfit/accessory combinations and numerical regression tests. No new source images or recordings; layered facial/limb art remains outstanding.
