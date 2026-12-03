@@ -30,3 +30,7 @@
 - Fixed invalid boolean saves, sleeping-with-wet-state restoration, invalid room/art keys, pointer capture cleanup, stale mini-game callbacks and puzzle aspect ratio.
 - Added 15 original illustrated furniture controls and 40 SVG tool/food assets; state-dependent artwork and shared drag/reaction images. These are original vector illustrations, not photographic objects or animated scene furniture.
 - 33,490 mini-game logical assertions / 1,560 completed rounds / 5,304 transitions, 2,481 mock-node UI checks / 780 renders; 178 audio assertions. Existing suites pass. New real-browser scenarios written, not run. Remain draft.
+
+## Next Core — Stage 6
+- Fixed blocked next choice after memory mismatch, missing new-game win reaction, stale speech event handling, small-screen piano keys and size/color confounding. Added per-pet breathing amplitudes.
+- Introduced optional experimental photo-texture face rig: 13 profiles, 26 eye regions and 12 muzzle regions, actual audio lifecycle-driven speaking state. Off by default pending real photographic visual approval. Added comparison page and tests. No independent limb assets or phoneme lip-sync.
