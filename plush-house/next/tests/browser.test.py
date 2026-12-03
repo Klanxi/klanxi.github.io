@@ -31,7 +31,7 @@ with sync_playwright() as pw:
    page.set_content(html);page.add_style_tag(content=(p/'next/style.css').read_text())
    page.evaluate("""(stored)=>{const m=new Map(Object.entries(stored||{}));Object.defineProperty(window,'localStorage',{configurable:true,value:{getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,String(v)),removeItem:k=>m.delete(k)}})}""",stored)
    page.evaluate("""()=>{window.oscStarts=0;const f=AudioContext.prototype.createOscillator;AudioContext.prototype.createOscillator=function(){const n=f.call(this),start=n.start;n.start=function(...a){window.oscStarts++;return start.apply(this,a)};return n}}""")
-   for f in ['next/games.js','next/core.js','next/original-assets.js','wardrobe-assets.js','fit-assets-v07.js','animal-audio.js','next/wardrobe.js','next/motion.js','next/voice-pack.js','next/audio.js','next/rooms.js','next/props.js','next/games-ui.js','next/app.js']:page.add_script_tag(content=(p/f).read_text())
+   for f in ['next/games.js','next/core.js','next/original-assets.js','wardrobe-assets.js','fit-assets-v07.js','animal-audio.js','next/wardrobe.js','next/motion.js','next/voice-pack.js','next/audio.js','next/rooms.js','next/props.js','next/games-ui.js','next/rig.js','next/app.js']:page.add_script_tag(content=(p/f).read_text())
   else:
    page.add_init_script("""window.oscStarts=0;const f=AudioContext.prototype.createOscillator;AudioContext.prototype.createOscillator=function(){const n=f.call(this),start=n.start;n.start=function(...a){window.oscStarts++;return start.apply(this,a)};return n}""")
    page.goto(url)
@@ -99,6 +99,17 @@ with sync_playwright() as pw:
  menu_game('coloring');check(page.locator('.flower-part').count()==7,'coloring regions');page.locator('.color-swatch').nth(2).click();page.locator('.flower-part').first.click();check(page.locator('.flower-part').first.evaluate("(n)=>!!n.style.backgroundColor"),'painted region');back()
  page.locator('#close').click()
  page.locator('#settings').click();page.get_by_role('button',name='RO',exact=True).click();check(page.locator('html').get_attribute('lang')=='ro','language');check('Jucării' in page.locator('#objects button').first.inner_text(),'room translations');page.get_by_role('button',name='RU',exact=True).click();page.locator('#volume-sound').focus();page.keyboard.press('Home');check(st()['volumes']['sound']==0,'volume saved');check(page.locator('.speaker').first.is_disabled(),'speaker zero disabled');page.locator('#close').click()
+ # Stage 6: opt-in face motion and persistence. Image fixtures may have other intrinsic dimensions.
+ check(not st()['faceMotion'],'experimental face motion disabled by default')
+ page.locator('#settings').click();page.get_by_role('button',name='Экспериментальная мимика',exact=True).click();check(st()['faceMotion'],'face motion toggle saved');page.locator('#close').click()
+ check(page.locator('.face-rig').count()==3,'one local rig per pet')
+ if not inject:
+  page.wait_for_function("document.querySelectorAll('.rig-blink').length===6")
+  check(page.locator('.rig-blink').count()==6,'real image eye patches loaded')
+ room('sleep');act('bed',0);check(page.locator('.pet[data-pet="0"] .rig-asleep').count()==1,'sleep local face state')
+ act('wake',0);check(page.locator('.rig-asleep').count()==0,'wake clears local face state')
+ page.locator('#settings').click();page.get_by_role('button',name='Экспериментальная мимика',exact=True).click();page.locator('#close').click()
+ check(not st()['faceMotion'] and page.locator('.face-rig').count()==0,'disable removes all face layers')
  before=st();page.close();page=ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)));load(page,{key:json.dumps(before)});check(st()==before,'state roundtrip in new document');check(not errors,str(errors));browser.close()
 if server:server.shutdown()
 print(json.dumps({'checks':checks,'errors':errors,'geometry':geometry,'injected':inject},ensure_ascii=False,indent=2))
