@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice">
+ <defs>
+  <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#f8e9dd"/><stop offset="1" stop-color="#dcc4b8"/></linearGradient>
+  <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#bb9074"/><stop offset=".28" stop-color="#d5ae8d"/><stop offset="1" stop-color="#eed0aa"/></linearGradient>
+  <linearGradient id="wood" x2=".8" y2="1"><stop stop-color="#f5d9b3"/><stop offset=".5" stop-color="#c9976e"/><stop offset="1" stop-color="#ac795a"/></linearGradient>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#3c527e"/><stop offset="1" stop-color="#8b8cb0"/></linearGradient>
+  <linearGradient id="curtain"><stop stop-color="#9c9dbd"/><stop offset=".3" stop-color="#d9c8d6"/><stop offset=".55" stop-color="#b7a7c3"/><stop offset=".8" stop-color="#e5d3e1"/><stop offset="1" stop-color="#a99ab7"/></linearGradient>
+  <radialGradient id="light" cx=".5" cy=".28" r=".78"><stop stop-color="#e9d9ff" stop-opacity=".13"/><stop offset="1" stop-color="#fff5d7" stop-opacity="0"/></radialGradient>
+  <radialGradient id="shade" cx=".5" cy=".44" r=".72"><stop offset=".55" stop-color="#6c4d55" stop-opacity="0"/><stop offset="1" stop-color="#6c4d55" stop-opacity=".2"/></radialGradient>
+  <radialGradient id="rug"><stop stop-color="#f4e3d5"/><stop offset=".86" stop-color="#dfc5bd"/><stop offset="1" stop-color="#c5a5a2"/></radialGradient>
+  <pattern id="linen" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 1H8M1 0V8" stroke="#fff" opacity=".17" stroke-width=".7"/></pattern>
+  <pattern id="paper" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M32 22l2 8 8 2-8 2-2 8-2-8-8-2 8-2z" fill="#bfa9b4" opacity=".17"/><circle cx="0" cy="0" r="1.6" fill="#bfa9b4" opacity=".35"/></pattern>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#71565c" flood-opacity=".24"/></filter>
+  <clipPath id="window"><rect x="459" y="59" width="282" height="212" rx="12"/></clipPath>
+ </defs>
+ <!-- The room is deliberately empty at floor level: the actual pet beds are DOM layers. -->
+ <rect width="1200" height="640" fill="url(#wall)"/>
+ <rect width="1200" height="345" fill="url(#paper)"/>
+ <path d="M0 0H1200V22H0Z" fill="#fff1e6"/><path d="M0 22H1200" stroke="#ae8e89" stroke-opacity=".28" stroke-width="3"/>
+ <rect y="296" width="1200" height="108" fill="#d9c6c4"/>
+ <g fill="#e8d8d2" stroke="#c5aaa9" stroke-width="2">
+  <rect x="15" y="313" width="166" height="70" rx="5"/><rect x="194" y="313" width="166" height="70" rx="5"/><rect x="373" y="313" width="166" height="70" rx="5"/><rect x="552" y="313" width="166" height="70" rx="5"/><rect x="731" y="313" width="166" height="70" rx="5"/><rect x="910" y="313" width="166" height="70" rx="5"/><rect x="1089" y="313" width="166" height="70" rx="5"/>
+ </g>
+ <path d="M0 294H1200V306H0Z" fill="#f4e5dc"/><path d="M0 397H1200V408H0Z" fill="#f9eadb"/>
+ <rect y="408" width="1200" height="232" fill="url(#floor)"/>
+ <g fill="none" stroke="#997252" stroke-opacity=".29" stroke-width="2"><path d="M0 443H1200M0 487H1200M0 546H1200M0 620H1200"/><path d="M75 408L-90 640M210 408L110 640M345 408L310 640M480 408L510 640M615 408L710 640M750 408L910 640M885 408L1110 640M1020 408L1310 640"/></g>
+ <g fill="none" stroke="#fff2d6" stroke-opacity=".31" stroke-width="1.5"><path d="M0 446H1200M0 490H1200M0 549H1200M0 623H1200"/></g>
+ <ellipse cx="600" cy="547" rx="438" ry="87" fill="#805949" opacity=".13"/>
+ <ellipse cx="600" cy="534" rx="435" ry="82" fill="url(#rug)"/>
+ <ellipse cx="600" cy="534" rx="422" ry="72" fill="none" stroke="#fff0e3" stroke-width="3" stroke-dasharray="4 5" opacity=".8"/>
+ <ellipse cx="600" cy="534" rx="407" ry="64" fill="url(#linen)" opacity=".8"/>
+ <!-- Recessed window, mouldings and textile curtains. -->
+ <g filter="url(#shadow)">
+  <rect x="442" y="42" width="316" height="244" rx="21" fill="url(#wood)"/>
+  <rect x="452" y="52" width="296" height="224" rx="16" fill="#fff3dc"/>
+  <g clip-path="url(#window)">
+   <rect x="459" y="59" width="282" height="212" fill="url(#sky)"/>
+   <path d="M673 80A33 33 0 1 0 690 138A30 30 0 0 1 673 80Z" fill="#fff5d8"/><g fill="#fff5d8"><circle cx="500" cy="82" r="2"/><circle cx="554" cy="127" r="3"/><circle cx="718" cy="92" r="2"/><circle cx="698" cy="151" r="2"/><circle cx="620" cy="79" r="2"/></g>
+   <path d="M445 219Q497 161 563 212T680 202T752 191V280H445Z" fill="#66788d"/>
+   <path d="M445 243Q532 209 605 245T752 224V280H445Z" fill="#465e72"/>
+   
+  </g>
+  <path d="M600 54V278M455 164H745" stroke="#f8e9d4" stroke-width="12"/><path d="M605 54V278M455 169H745" stroke="#bca58f" stroke-width="2" opacity=".48"/>
+  <rect x="427" y="276" width="346" height="15" rx="6" fill="url(#wood)"/>
+ </g>
+ <rect x="397" y="31" width="406" height="8" rx="4" fill="#a9826b"/><circle cx="393" cy="35" r="9" fill="#cba582"/><circle cx="807" cy="35" r="9" fill="#cba582"/>
+ <g filter="url(#shadow)">
+  <path d="M405 40Q440 35 471 40Q457 104 446 153Q450 209 480 276Q439 293 397 276Q417 202 414 154Q401 96 405 40Z" fill="url(#curtain)"/>
+  <path d="M795 40Q760 35 729 40Q743 104 754 153Q750 209 720 276Q761 293 803 276Q783 202 786 154Q799 96 795 40Z" fill="url(#curtain)"/>
+  <path d="M409 155Q429 164 448 153M752 153Q771 164 791 155" stroke="#e9c28d" stroke-width="8" fill="none" stroke-linecap="round"/>
+ </g>
+ <!-- Small wall decorations outside the central pet zone. -->
+ <g filter="url(#shadow)">
+  <rect x="221" y="88" width="98" height="114" rx="9" fill="url(#wood)"/><rect x="229" y="96" width="82" height="98" rx="5" fill="#f9e9d8"/>
+  <path d="M271 114q-28 10-20 36 11 25 39 9-30 1-19-45Z" fill="#b5a6c5"/><path d="M289 122l2 7 7 2-7 2-2 7-2-7-7-2 7-2Z" fill="#d5b17c"/>
+  <rect x="885" y="103" width="93" height="99" rx="9" fill="url(#wood)"/><rect x="893" y="111" width="77" height="83" rx="5" fill="#f9e9d8"/>
+  <path d="M905 169q26-50 53 0" fill="none" stroke="#d2a0aa" stroke-width="8"/><path d="M914 169q17-34 35 0" fill="none" stroke="#e6bf8b" stroke-width="7"/><path d="M923 169q8-18 17 0" fill="none" stroke="#a8bdb0" stroke-width="6"/>
+ </g>
+ <!-- Light and corner shading do not affect the interactive foreground. -->
+ <rect width="1200" height="640" fill="url(#light)"/><rect width="1200" height="640" fill="url(#shade)"/>
+ <rect width="1200" height="640" fill="#4a416e" opacity=".32"/>
+</svg>
