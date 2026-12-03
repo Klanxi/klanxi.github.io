@@ -61,7 +61,7 @@ globalThis.PlushRig={create:function createRig(env=globalThis){
   e.load=()=>{if(entries.get(i)!==e||e.ready||!img.naturalWidth||!img.naturalHeight)return;
    try{const p=profiles[i],expected=env.PlushCore?.sizes?.[i];if(!expected||img.naturalWidth!==expected[0]||img.naturalHeight!==expected[1])return;
     const pixels=texture(img,card.ownerDocument);if(!pixels)return;const patches=[patch(img,p[0],"blink",card.ownerDocument,pixels),patch(img,p[1],"blink",card.ownerDocument,pixels),p[2]&&patch(img,p[2],"mouth",card.ownerDocument,pixels)].filter(Boolean);
-    layer.replaceChildren(...patches);e.ready=true;
+    layer.replaceChildren(...patches);e.ready=patches.length>=2;
    }catch{layer.replaceChildren()}
   };
   img.addEventListener("load",e.load);if(img.complete)e.load();return true
