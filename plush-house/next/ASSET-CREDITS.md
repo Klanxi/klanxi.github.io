@@ -3,3 +3,6 @@ The 13 toy WebP images and names are copied without alteration from the reposito
 
 ## Stage 5
 New furniture and tool illustrations in props.js are original programmatically authored SVG assets for Plush House, not downloaded art. Original 13 toy photos remain unchanged and are reused as memory cards and puzzle pieces. No third-party character graphics were added. The illustrations are vector controls, not textured photo assets; real visual/device QA remains outstanding.
+
+## Stage 6
+The face rig generates localized, feathered pixel overlays at runtime from the same 13 original photographs. It does not replace or alter the repository's original image data. These procedural texture patches are experimental, not separate artist-authored anatomical layers.
