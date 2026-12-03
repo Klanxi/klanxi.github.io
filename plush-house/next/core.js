@@ -1,7 +1,7 @@
 'use strict';
 globalThis.PlushCore=(function createCore(){
   const N=13, rooms=["food","bath","play","sleep","garden"], sizes=[[233,369],[235,369],[216,383],[233,365],[237,360],[237,352],[251,353],[231,340],[244,350],[266,346],[425,375],[291,374],[306,392]];
-  const valid=i=>Number.isInteger(i)&&i>=0&&i<N, clamp=(v,a,b,d=a)=>v!=null&&typeof v!=="boolean"&&v!==""&&Number.isFinite(Number(v))?Math.max(a,Math.min(b,Number(v))):d;
+  const valid=i=>Number.isInteger(i)&&i>=0&&i<N, clamp=(v,a,b,d=a)=>(typeof v==="number"||typeof v==="string"&&v.trim()!=="")&&Number.isFinite(Number(v))?Math.max(a,Math.min(b,Number(v))):d;
   const int=(v,a,b,d=a)=>Math.round(clamp(v,a,b,d));
   const care=(c={},legacy=false)=>{const foam=int(legacy?Math.ceil(Number(c.foam||0)/8):c.foam,0,3);return {foam,wet:!!c.wet||foam>0,clean:!!c.clean&&foam===0,asleep:!!c.asleep,covered:!!c.covered}};
   const normalize=(s={},legacy=false)=>{
