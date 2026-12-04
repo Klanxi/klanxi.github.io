@@ -53,9 +53,10 @@ function useTool(id,i,point){if(L)return livingAction(id,i,point);selected=null;
 function livingAction(id,i=state.active,point){if(!L||!state.party.includes(i))return;selected=null;if(id==="gameHub"||id==="matchGame"||id==="draw"||id==="piano"){gamePet=i;renderActions();instruction();if(id==="gameHub")miniMenu();else if(id==="matchGame"){gameMessage="";matchGame()}else if(id==="draw")drawing();else openMini("piano");return}
  const object=R.objectTarget(id);if(object)return actObject(id,object);
  if(L&&state.room==="sleep"&&["bed","cover","wake"].includes(id)&&state.active!==i)dispatch({type:"select",pet:i});
- if(state.room==="bath"){if(id==="shower"){if(state.active!==i)dispatch({type:"select",pet:i});const on=L.shower(i);if(!on){renderStage();renderActions();renderStatus();instruction();return}if(state.care[i].asleep)act("wake",i)}else if(["towel","hairdryer","tubDrain","shampoo","sponge","bubbles"].includes(id)){if(state.active!==i)dispatch({type:"select",pet:i});L.stopShower();}else if(id==="duck"){if(state.active!==i)dispatch({type:"select",pet:i});L.duck(i)}if(["shampoo","sponge","bubbles"].includes(id)&&!state.care[i].wet&&!state.bathLevel&&!state.tap)act("water",i)}
+ if(state.room==="bath"){if(id==="shower"){if(state.active!==i)dispatch({type:"select",pet:i});const on=L.shower(i);if(!on){renderStage();renderActions();renderStatus();instruction();return}if(state.care[i].asleep)act("wake",i)}else if(["towel","hairdryer","comb","tubDrain","shampoo","sponge","bubbles"].includes(id)){if(state.active!==i)dispatch({type:"select",pet:i});L.stopShower();}else if(id==="duck"){if(state.active!==i)dispatch({type:"select",pet:i});L.duck(i)}if(["shampoo","sponge","bubbles"].includes(id)&&!state.care[i].wet&&!state.bathLevel&&!state.tap)act("water",i)}
  if(state.care[i].asleep&&state.room!=="sleep"&&!R.globalActions.has(id)&&id!=="wake")act("wake",i);
- const result=act(id,i,point);renderStage();renderActions();renderStatus();instruction();return result;
+ const washing=state.room==="bath"&&id==="shower"&&state.care[i].foam&&!matchMedia("(prefers-reduced-motion: reduce)").matches?cards.get(i)?.querySelector(".living-foam")?.cloneNode(true):null;
+ const result=act(id,i,point);if(result?.performed&&washing){washing.classList.add("washing-away");cards.get(i)?.querySelector(".pet-layers")?.append(washing);setTimeout(()=>washing.remove(),800)}renderStage();renderActions();renderStatus();instruction();return result;
 }
 function actObject(id,g){
  if(!R.canTarget(id,"object",g)||!R.groups[state.room].some(x=>x[0]===g&&x[3].includes(id)))return;
@@ -72,7 +73,7 @@ function renderBed(target,i,c,s){
  if(cover.dataset.style!==String(s.blanket)){cover.dataset.style=String(s.blanket);cover.replaceChildren(W.blanket(s.blanket))}
 }
 function dress(sprite,i){return W.render(sprite,i,state.styles[i],C.sizes,globalThis.PLUSH_CLOTHES,globalThis.PLUSH_FIT_V07)}
-function layout(){const vp=$("viewport"),allow=Math.max(0,...state.party.map(i=>-(W.fitting(i,state.styles[i],C.sizes,globalThis.PLUSH_FIT_V07).accessory?.y||0)/100)),l=C.layout(vp.clientWidth,vp.clientHeight,state.party,allow);$("stage").style.width=l.stageWidth+"px";$("stage").style.setProperty("--pet-height",l.petHeight+"px");[...$("stage").children].forEach((n,k)=>n.style.width=l.widths[k]+"px");$("scrollHint").hidden=l.stageWidth<=vp.clientWidth+1}
+function layout(){const vp=$("viewport"),allow=Math.max(0,...state.party.map(i=>-(W.fitting(i,state.styles[i],C.sizes,globalThis.PLUSH_FIT_V07).accessory?.y||0)/100)),l=C.layout(vp.clientWidth,Math.max(1,vp.clientHeight-(L&&state.room==="bath"?36:0)),state.party,allow);$("stage").style.width=l.stageWidth+"px";$("stage").style.setProperty("--pet-height",l.petHeight+"px");[...$("stage").children].forEach((n,k)=>n.style.width=l.widths[k]+"px");$("scrollHint").hidden=l.stageWidth<=vp.clientWidth+1}
 const cards=new Map();
 function renderStage(){const vp=$("viewport"),scroll=vp.scrollLeft,stage=$("stage");
 for(const [i,card] of cards){if(!state.party.includes(i)){M.stop(i);F.detach(i);card.remove();cards.delete(i)}}
