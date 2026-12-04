@@ -24,7 +24,9 @@ try:
         page.wait_for_selector(".pet-target")
         def state():return page.evaluate("(k)=>JSON.parse(localStorage.getItem(k))",key)
         def tool(id):return page.locator(f'#actions [data-id="{id}"]')
-        def room(id):page.locator(f'#nav [data-id="{id}"]').tap()
+        def room(id):
+            page.locator(f'#nav [data-id="{id}"]').tap()
+            page.wait_for_function("(id)=>document.querySelector('.room').dataset.room===id",arg=id,timeout=4000)
         def pet():return page.locator(".pet-target").first
         def drag(a,b):
             a.scroll_into_view_if_needed()
@@ -48,6 +50,7 @@ try:
         drag(tool("berry"),page.locator("#roomBadge"))
         check(state()["stars"]==n and page.locator(".drag-ghost").count()==0,"cancel outside")
         room("bath")
+        page.locator(".pet-tub:visible").wait_for(timeout=4000)
         check(page.locator(".pet-tub:visible").count()==1,"bath immediate")
         tool("tubFill").tap()
         tool("shampoo").tap();pet().tap()
