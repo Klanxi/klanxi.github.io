@@ -1,11 +1,12 @@
 {
-  "release": "stage10-five-rooms-100",
+  "release": "stage11-living-110",
   "voiceClips": 639,
-  "shellResources": 27,
+  "shellResources": 33,
   "baseTestedRelease": "stage9-rc-697bdf6c66a25d9f",
   "baseTestedSource": "3613ec38ca12aa3c1fb7f8b8c230c098c549ea04",
-  "hotfix": "Five-room state machine, explicit tap/drag, cross-tab revisions, responsive controls",
-  "qaStatus": "component and browser checks pending",
+  "hotfix": "Generated five-room living scenes, direct touch/drag, shower, layered bedding, mini-games",
+  "qaStatus": "Stage 11 browser QA pending",
   "baseVoiceSHA256": "ce2420b4adc2672ecd0d8eb97205ecc5363efc27d38210e258323ec64c9ff3c9",
-  "hotfixEntry": "rooms-100.html"
+  "hotfixEntry": "living-110.html",
+  "generatedAssets": 60
 }
