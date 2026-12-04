@@ -118,7 +118,7 @@ function wireDrag(b,id){b.dataset.draggable="true";b.draggable=false;
  if("PointerEvent"in window)b.addEventListener("pointerdown",e=>{if(e.button!==0||!e.isPrimary)return;startDrag(b,id,e.pointerId,e.clientX,e.clientY)});
  else b.addEventListener("touchstart",e=>{if(e.touches.length!==1)return;const p=e.changedTouches[0];startDrag(b,id,p.identifier,p.clientX,p.clientY)},{passive:true});
 }
-document.addEventListener("pointerdown",()=>{if(!drag)blockClickUntil=0},true);
+for(const event of ["pointerdown","touchstart","mousedown"])document.addEventListener(event,()=>{if(!drag)blockClickUntil=0},true);
 document.addEventListener("pointermove",e=>{if(moveDrag(e.pointerId,e.clientX,e.clientY)&&e.cancelable)e.preventDefault()},{capture:true,passive:false});
 document.addEventListener("pointerup",e=>{if(finishDrag(e.pointerId,e.clientX,e.clientY)&&e.cancelable)e.preventDefault()},true);
 document.addEventListener("pointercancel",e=>{if(drag?.pointer===e.pointerId)cancelDrag()},true);
@@ -127,7 +127,7 @@ if(!("PointerEvent"in window)){
  document.addEventListener("touchend",e=>{for(const p of e.changedTouches)if(finishDrag(p.identifier,p.clientX,p.clientY)&&e.cancelable)e.preventDefault()},{capture:true,passive:false});
  document.addEventListener("touchcancel",cancelDrag,true);
 }
-document.addEventListener("click",e=>{if(e.detail!==0&&performance.now()<blockClickUntil){blockClickUntil=0;e.preventDefault();e.stopImmediatePropagation()}},true);
+document.addEventListener("click",e=>{if(e.detail!==0&&performance.now()<blockClickUntil&&e.target.closest?.("#actions,.pet-target,#objects,#gardenSceneObject")){blockClickUntil=0;e.preventDefault();e.stopImmediatePropagation()}},true);
 document.addEventListener("dragstart",e=>{if(e.target.closest?.("#actions"))e.preventDefault()},true);
 function open(title){clearDrag();selected=null;renderActions();instruction();const d=$("dialog"),body=$("dialogBody"),focused=document.activeElement,buttons=[...body.querySelectorAll("button")],index=buttons.indexOf(focused),scroll=d.scrollTop;$("dialogTitle").textContent=t(labels[title]);body.replaceChildren();if(!d.open)d.showModal();else queueMicrotask(()=>{if(d.open){d.scrollTop=scroll;if(index>=0)body.querySelectorAll("button")[index]?.focus({preventScroll:true})}});return body}
 function matchGame(){const body=open("matchGame");if(!state.party.includes(gamePet))gamePet=state.active;const i=gamePet,choices=node("div","tabs");for(const pet of state.party){const b=button(name(pet),()=>{gamePet=pet;gameMessage="";matchGame()});b.setAttribute("aria-pressed",String(pet===i));choices.append(b)}body.append(choices);if(state.care[i].asleep){body.append(node("p","",t(labels.petSleeping)),button(t(labels.wake),()=>{act("wake",i);matchGame()}));return}const round=state.games[i].round,shape=C.gameTarget(round,i),symbols=["🔴","🔷","🔶"];const target=node("div","game-target",symbols[shape]);target.dataset.shape=String(shape);body.append(node("p","game-hint",t(labels.matchHint)),target);const row=node("div","game-choices");for(const value of [[0,1,2],[2,0,1],[1,0,2],[2,1,0],[0,2,1],[1,2,0]][round%6]){const b=button(symbols[value],()=>{const r=dispatch({type:"match",pet:i,round,choice:value});gameMessage=r.event==="matchWin"?"⭐ "+t(R.phrases.matchWin):t(R.phrases.tryAgain);matchGame()},"game-shape");b.setAttribute("aria-label",symbols[value]);b.dataset.choice=String(value);row.append(b)}const status=node("p","game-hint",gameMessage+" · ⭐ "+state.games[i].wins);status.setAttribute("role","status");body.append(row,status)}
