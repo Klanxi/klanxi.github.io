@@ -17,8 +17,8 @@ for(let i=0;i<C.N;i++){
  assert.equal(s.active,i);assert.equal(s.lang,'ro');assert.equal(s.party.length,3);
  go({type:'select',pet:other});assert.equal(s.party[0],i);
  assert.equal(act('eat'),'eat');assert.equal(s.stats[i][0],72);assert.equal(s.stats[other][0],60);
- go({type:'room',room:'bath'});assert.equal(act('soap'),'needWater');act('water');act('soap');act('soap');assert.equal(act('dry'),'needRinse');act('rinse');assert.equal(act('rinse'),'rinsed');assert.equal(act('dry'),'dry');assert(!s.care[i].wet);assert(!s.care[other].clean);assert.equal(act('brush'),'brush');
- go({type:'room',room:'sleep'});act('cover');assert(!s.care[i].asleep);act('bed');assert(s.care[i].asleep);act('wake');assert(!s.care[i].asleep);assert(!s.care[i].covered);
+ go({type:'room',room:'bath'});assert.equal(act('soap'),'needWater');act('water');act('soap');act('soap');assert.equal(act('rinse'),'rinsed');assert.equal(act('dry'),'dry');assert(!s.care[i].wet);assert(!s.care[other].clean);assert.equal(act('brush'),'brush');
+ go({type:'room',room:'sleep'});assert.equal(act('cover'),'needBed');assert(!s.care[i].asleep);act('bed');assert(s.care[i].asleep);act('cover');act('wake');assert(!s.care[i].asleep);assert(!s.care[i].covered);
  for(const [key,max] of [['shirt',9],['hat',7],['blanket',7]])for(let value=0;value<=max;value++){assert.equal(go({type:'outfit',pet:i,key,value}),'dress');assert.equal(s.styles[i][key],value);assert.equal(s.styles[other][key],0)}
  const saved=JSON.parse(JSON.stringify(s));assert.deepEqual(C.normalize(saved),s);
  assert.equal(go({type:'act',pet:99,id:'bed'}),'invalid');assert.equal(go({type:'leave',pet:99}),'keep');pets++;
