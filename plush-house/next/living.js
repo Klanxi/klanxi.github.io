@@ -2,7 +2,7 @@
 globalThis.PlushLiving=(function(){
  const art=globalThis.PlushLivingAssets;
  const slots={
- food:[["fridge","fridge",1,26,20,42],["cupboard","cupboard",24,19,24,23],["kitchenPrep","stove",78,29,20,39],["table","table",78,63,21,29]],
+ food:[["fridge","fridge",1,26,20,42],["cupboard","cupboard",24,19,24,23],["kitchenPrep","stove",78,28,20,37],["table","table",78,71,21,25]],
  bath:[["wash","shelf",2,20,21,26],["groom","towels",77,30,20,28],["bathTub","sink",1,48,22,29]],
  play:[["toys","toybox",1,27,22,35],["musical","piano",1,62,24,30],["creative","easel",78,29,21,39]],
  sleep:[["bedroom","wardrobe",1,25,22,45],["night","lamp",79,37,18,28]],
@@ -17,11 +17,11 @@ globalThis.PlushLiving=(function(){
  };
  const toolMap={bath:{shampoo:"shampoo",sponge:"sponge",duck:"duck",bubbles:"bubbles",towel:"towels"},food:{cup:"cup",bread:"bread"},play:{blocks:"blocks",train:"train",piano:"piano",draw:"easel",drum:"xylophone"},sleep:{story:"book",light:"lamp"},garden:{swing:"swing",grow:"watering",harvest:"basket",picnic:"picnic",flower:"flowers"}};
  const extra={
- food:[["fruit","fruit",77,58,12,12,"apple"],["bread","bread",88,58,11,12,"bread"],["cup","cup",84,66,8,10,"milk"]],
+ food:[["fruit","fruit",77,63,12,12,"apple"],["bread","bread",88,63,11,12,"bread"],["cup","cup",85,70,8,9,"milk"]],
  bath:[["shampoo","shampoo",2,43,8,13,"shampoo"],["sponge","sponge",12,47,9,10,"sponge"],["duck","duck",78,67,10,13,"duck"],["basket","basket",88,70,11,15,"towel"]],
  play:[["train","train",76,68,23,15,"train"],["blocks","blocks",84,83,14,14,"blocks"],["ballBasket","ballBasket",76,84,9,13,"ball"]],
  sleep:[["story","book",79,68,19,14,"story"],["pillow","pillow",2,75,18,14,"cover"]],
- garden:[["slide","slide",1,63,24,31,"slide"],["watering","watering",78,63,10,13,"grow"],["berries","berries",88,63,11,13,"harvest"],["flowers","flowers",2,85,10,12,"flower"]]
+ garden:[["slide","slide",1,62,24,27,"slide"],["sand","sand",12,84,13,13,"sand"],["watering","watering",78,63,10,13,"grow"],["berries","berries",88,63,11,13,"harvest"],["flowers","flowers",2,85,10,12,"flower"]]
  };
  let fridge=false,showerPet=null,duckPet=null;let ride=null;
  const vector=body=>"data:image/svg+xml;charset=utf-8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 130">'+body+'</svg>');
@@ -40,6 +40,7 @@ globalThis.PlushLiving=(function(){
  function stopShower(){showerPet=null}
  function duck(i){duckPet=i}
  function syncPet(card,i,state){
+  if(ride&&state.room!=="garden")finishRide();
   if(showerPet!==null&&(showerPet!==state.active||state.room!=="bath"))showerPet=null;const active=state.room==="bath"&&state.active===i,head=card.querySelector(".living-shower"),rain=card.querySelector(".living-rain"),ducky=card.querySelector(".living-duck"),running=active&&showerPet===i;
   head.hidden=!active;head.setAttribute("aria-pressed",String(running));head.setAttribute("aria-label",({ru:"Душ",en:"Shower",ro:"Duș"})[state.lang]);rain.hidden=!running;ducky.hidden=!(active&&duckPet===i);
   card.classList.toggle("living-bathing",active);
@@ -61,8 +62,8 @@ globalThis.PlushLiving=(function(){
     const b=button("",()=>perform(action),"living-item");b.dataset.id=action;b.dataset.asset=src;b.style.cssText="--x:"+x+"%;--y:"+y+"%;--w:"+w+"%;--h:"+h+"%";b.setAttribute("aria-label",translate(labels[action]));b.append(image(asset(room,src),"living-item-picture",""));if(globalThis.PlushRooms.canTarget(action,"pet")||globalThis.PlushRooms.objectTarget(action))wireDrag(b,action);el.append(b)
    }
   }
-  for(const b of el.querySelectorAll("[data-group]")){const g=b.dataset.group;b.setAttribute("aria-pressed",String(g===group));b.dataset.selected=String(g===group);const id=b.dataset.asset,src=asset(room,id==="fridge"&&fridge?"fridgeOpen":id);if(b.firstChild.getAttribute("src")!==src)b.firstChild.src=src}
-  for(const b of el.querySelectorAll(".living-item")){b.hidden=(room==="food"&&["apple","bread","milk"].includes(b.dataset.id)&&group==="fridge"&&!fridge)||(room==="garden"&&((b.dataset.id==="harvest"&&state.plant!==3)||(b.dataset.id==="grow"&&![1,2].includes(state.plant))));}
+  for(const b of el.querySelectorAll("[data-group]")){const g=b.dataset.group;b.setAttribute("aria-pressed",String(g===group));b.dataset.selected=String(g===group);const id=b.dataset.asset,src=asset(room,id==="fridge"&&fridge?"fridgeOpen":id);if(b.firstChild.getAttribute("src")!==src)b.firstChild.src=src;if(g==="gardenPlants"){const phase=state.plant===3?["Ягоды","Berries","Fructe"]:state.plant?["Росток","Sprout","Lăstar"]:["Грядка","Garden bed","Strat"];b.querySelector("strong").textContent=translate(phase);b.setAttribute("aria-label",translate(phase))}if(g==="fridge"){b.setAttribute("aria-expanded",String(fridge));const label=fridge?["Открыт","Open","Deschis"]:["Холодильник","Fridge","Frigider"];b.querySelector("strong").textContent=translate(label)}}
+  for(const b of el.querySelectorAll(".living-item")){b.hidden=(room==="food"&&["apple","bread","milk"].includes(b.dataset.id)&&group==="fridge"&&!fridge)||(room==="garden"&&((b.dataset.id==="harvest"&&state.plant!==3)||(b.dataset.id==="grow"&&![1,2].includes(state.plant))||(b.dataset.id==="flower"&&group!=="gardenWalk")||(b.dataset.id==="sand"&&group!=="gardenPlay")));}
  }
  function finishRide(){if(!ride)return;const old=ride;ride=null;clearTimeout(old.timer);old.motion?.cancel();old.swingMotion?.cancel();old.ghost.remove();old.sprite.classList.remove("living-riding")}
  function ridePet(card,event){
@@ -83,6 +84,7 @@ globalThis.PlushLiving=(function(){
  }
  function animate(card,event){
   if(!card||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  if(ride)finishRide();
   if(["swing","slide"].includes(event)){ridePet(card,event);return}
   if(event==="ball"){const b=document.createElement("span");b.className="living-ball";b.setAttribute("aria-hidden","true");card.querySelector(".pet-target").append(b);setTimeout(()=>b.remove(),1050)}
   if(["brush","dry","bed","cover","wake"].includes(event)){const n=card.querySelector(".pet-target");n.classList.remove("living-"+event+"-fx");void n.offsetWidth;n.classList.add("living-"+event+"-fx");setTimeout(()=>n.classList.remove("living-"+event+"-fx"),700)}
