@@ -1,7 +1,7 @@
-name: Plush House Stage 10 five-room QA
+name: Plush House Stage 11 Living House QA
 on:
   push:
-    branches: ['plush-house/stage10-five-rooms',main]
+    branches: ['plush-house/stage10-five-rooms','plush-house/stage11-living',main]
     paths: ['plush-house/next/**','.github/workflows/plush-house-stage10-qa.yml']
   workflow_dispatch:
 permissions:
@@ -33,11 +33,12 @@ jobs:
         run: |
           python plush-house/next/tests/browser.test.py
           python plush-house/next/tests/touch-stage10.test.py
+          python plush-house/next/tests/living-browser.test.py
           python plush-house/next/tests/offline-browser.test.py
           PLUSH_ROOT="$GITHUB_WORKSPACE/plush-house" python plush-house/next/tests/release-voice.test.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: plush-house-stage10-screens
+          name: plush-house-stage11-screens
           path: qa-screens/
           if-no-files-found: warn
