@@ -27,7 +27,7 @@ globalThis.PlushCore=(function createCore(){
   function gameTarget(round,pet){return (round+pet*2)%3}
   function reduce(current,action){
     const s=normalize(current),a=action||{},i=valid(a.pet)?a.pet:s.active, c=s.care[i], fail=event=>({state:current,event,changed:false,performed:false,pet:i}), ok=event=>({state:s,event,changed:true,performed:true,pet:i}), add=(j,n)=>s.stats[i][j]=Math.min(100,s.stats[i][j]+n);
-    if(a.type==="room"){if(!rooms.includes(a.room))return fail("invalid");if(s.room==="bath"&&a.room!=="bath")s.tap=false;s.room=a.room;if(s.room==="bath")for(const j of s.party){s.care[j].asleep=false;s.care[j].covered=false;s.care[j].restReward=false}return ok("room")}
+    if(a.type==="room"){if(!rooms.includes(a.room))return fail("invalid");if(s.room==="bath"&&a.room!=="bath")s.tap=false;s.room=a.room;if(a.wake===true&&s.room!=="sleep"){for(const j of s.party){const c=s.care[j];if(c.asleep){c.asleep=false;c.covered=false;c.restReward=false;s.meals[j]=0;s.drinks[j]=0}}s.dark=false}if(s.room==="bath")for(const j of s.party){s.care[j].asleep=false;s.care[j].covered=false;s.care[j].restReward=false}return ok("room")}
     if(a.type==="lang"){if(!["ru","en","ro"].includes(a.lang))return fail("invalid");s.lang=a.lang;return ok("lang")}
     if(a.type==="toggle"){if(!["sound","voice","effects","music","faceMotion"].includes(a.key))return fail("invalid");s[a.key]=!s[a.key];return ok("toggle")}
     if(a.type==="volume"){if(!["sound","voice","effects","music"].includes(a.key)||!Number.isInteger(a.value)||a.value<0||a.value>100)return fail("invalid");s.volumes[a.key]=a.value;return ok("volume")}
