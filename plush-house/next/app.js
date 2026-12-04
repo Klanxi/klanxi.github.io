@@ -118,7 +118,7 @@ function wireDrag(b,id){b.dataset.draggable="true";b.draggable=false;
  if("PointerEvent"in window)b.addEventListener("pointerdown",e=>{if(e.button!==0||!e.isPrimary)return;startDrag(b,id,e.pointerId,e.clientX,e.clientY)});
  else b.addEventListener("touchstart",e=>{if(e.touches.length!==1)return;const p=e.changedTouches[0];startDrag(b,id,p.identifier,p.clientX,p.clientY)},{passive:true});
 }
-for(const event of ["pointerdown","touchstart","mousedown"])document.addEventListener(event,()=>{if(!drag)blockClickUntil=0},true);
+for(const event of ["pointerdown","touchstart"])document.addEventListener(event,()=>{if(!drag)blockClickUntil=0},true);
 document.addEventListener("pointermove",e=>{if(moveDrag(e.pointerId,e.clientX,e.clientY)&&e.cancelable)e.preventDefault()},{capture:true,passive:false});
 document.addEventListener("pointerup",e=>{if(finishDrag(e.pointerId,e.clientX,e.clientY)&&e.cancelable)e.preventDefault()},true);
 document.addEventListener("pointercancel",e=>{if(drag?.pointer===e.pointerId)cancelDrag()},true);
