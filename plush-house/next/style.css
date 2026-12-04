@@ -174,3 +174,5 @@ dialog{width:min(640px,94vw);max-height:85dvh;overflow:auto;border:4px solid whi
 /* Keep the 185px minimum pet geometry in portrait and short landscape. */
 @media(max-width:600px){.room{height:clamp(450px,calc(52dvh + 80px),530px)}.room[data-room="bath"]{height:clamp(365px,48dvh,470px)}}
 @media(max-height:550px) and (orientation:landscape){.room{height:clamp(375px,75dvh,420px)}.room[data-room="bath"]{height:375px}}
+
+.drag-return{position:fixed;z-index:2147483000;pointer-events:none;transform:translate(-50%,-50%);font-size:52px}
