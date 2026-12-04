@@ -153,3 +153,13 @@ dialog{width:min(640px,94vw);max-height:85dvh;overflow:auto;border:4px solid whi
 .room[data-room="bath"]~#actions strong{overflow-wrap:normal;word-break:normal;hyphens:none;max-width:100%;font-size:clamp(10px,2.6vw,13px);line-height:1.05}
 @media(max-width:600px){.room[data-room="bath"]~#actions{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.room[data-room="bath"]~#actions button{min-height:46px;padding:2px;gap:1px;flex-direction:row}.room[data-room="bath"]~#actions .tool-picture{width:25px;height:25px;flex:none}.room[data-room="bath"]~#actions strong{font-size:10px}.room[data-room="bath"]~#instruction{font-size:11px;line-height:1.15;min-height:15px}.house{gap:6px}}
 @media(max-width:359px){.room[data-room="bath"]~#actions button{flex-direction:column}.room[data-room="bath"]~#actions .tool-picture{width:26px;height:23px}}
+
+/* Stage 10: minimum touch targets, calm save notice and visible tool selection. */
+.top-tools button{min-width:44px;min-height:44px}.top-tools{gap:5px}#roomBadge{display:block;font-size:10px;line-height:1.25;letter-spacing:.03em;overflow-wrap:normal}
+#saveWarning button,#saveStatus button{display:inline-block;margin-left:8px;padding:4px 10px;min-height:44px}#saveWarning{font-size:12px;background:#fff7df;border-radius:12px;padding:6px 9px}
+#actions button[aria-pressed=true]{outline:2px solid #9c6ab0;outline-offset:-2px;background:#fff0bc}
+#objects button.drop-ready,.pet-target.drop-ready{outline:3px dashed #8f67b4;outline-offset:-2px}
+.room[data-room="garden"][data-zone="gardenPlants"] #art .scene-backdrop{object-position:right bottom}
+.room[data-room="garden"][data-zone="gardenWalk"] #art .scene-backdrop{object-position:left bottom}
+.room[data-room="garden"][data-zone="gardenPlay"] #art .scene-backdrop{object-position:center bottom}
+@media(max-width:600px){.house{padding-bottom:max(14px,env(safe-area-inset-bottom))}#actions button,#nav button{min-width:0;min-height:48px}#nav strong{overflow-wrap:normal;font-size:10px}#actions strong{overflow-wrap:normal;font-size:10px;max-width:100%}#actions{grid-template-columns:repeat(auto-fit,minmax(62px,1fr))}#objects .room-object strong{overflow-wrap:normal;font-size:10px}#roomBadge{font-size:9px}.top-tools button{min-width:44px;min-height:44px}}
