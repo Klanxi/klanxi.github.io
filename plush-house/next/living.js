@@ -33,7 +33,7 @@ globalThis.PlushLiving=(function(){
  function stopShower(){showerPet=null}
  function duck(i){duckPet=i}
  function syncPet(card,i,state){
-  const active=state.room==="bath"&&state.active===i,head=card.querySelector(".living-shower"),rain=card.querySelector(".living-rain"),ducky=card.querySelector(".living-duck"),running=active&&showerPet===i;
+  if(showerPet!==null&&showerPet!==state.active)showerPet=null;const active=state.room==="bath"&&state.active===i,head=card.querySelector(".living-shower"),rain=card.querySelector(".living-rain"),ducky=card.querySelector(".living-duck"),running=active&&showerPet===i;
   head.hidden=!active;head.setAttribute("aria-pressed",String(running));rain.hidden=!running;ducky.hidden=!(active&&duckPet===i);
   card.classList.toggle("living-bathing",active);
   if(state.room==="sleep")card.querySelector(".bed-headboard").style.setProperty("--headboard",'url("'+asset("sleep","headboard")+'")');
@@ -44,7 +44,7 @@ globalThis.PlushLiving=(function(){
   const im=document.createElement("img");im.className="living-duck";im.src=asset("bath","duck");im.alt="";im.draggable=false;head.hidden=rain.hidden=im.hidden=true;target.append(rain,im);card.append(head);
  }
  function renderObjects({el,state,group,selected,activate,perform,wireDrag,translate,labels,button,image}){
-  const room=state.room,defs=slots[room],key=room+":"+state.lang;
+  const room=state.room,defs=slots[room],key=room+":"+state.lang;el.dataset.plant=String(state.plant);el.dataset.party=String(state.party.length);
   if(el.dataset.livingKey!==key){el.dataset.livingKey=key;el.replaceChildren();
    for(const [g,id,x,y,w,h] of defs){
     const b=button("",()=>{if(room==="food"&&g==="fridge")fridge=!fridge;activate(g);if(room==="play"&&g==="musical")perform("piano");if(room==="play"&&g==="creative")perform("draw");if(room==="sleep"&&g==="night")perform("light");if(room==="garden"&&g==="gardenPlants"&&!selected){/* group selection exposes planting tools */}},"room-object living-object");
