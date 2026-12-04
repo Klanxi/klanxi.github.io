@@ -61,3 +61,8 @@
 - Target hints now follow a fresh drag; clear drag source and highlights on cleanup; opening dialogs clears stale tools. Furniture animation failure cannot abort a successful action.
 - Scope cache names by application path to prevent preview/production cross-deletion. Existing legacy unscoped caches retained.
 - Build immutable voice-enabled overlay with per-file SHA-256, content fingerprint, full phrase coverage and MP3 header validation. CI tests overlay rather than source placeholder, including representative offline speech playback in all three languages, uploads candidate only on success; no auto-deployment.
+
+## 11.0 Living House
+- Five generated room backdrops in portrait and landscape, 50 alpha-cropped WebP furniture/tool assets, scene-local click targets.
+- Direct tap actions with native drag still supported. Fridge door, overhead shower on/off, rain/foam/drying, separate duck, bed/cover/night mode, rolling ball, piano/drawing and existing games, garden cycle.
+- Original 13 photos, outfits, all 639 clips, existing game state and offline cache maintained. All tests passed in Actions 47328797066; physical iOS review pending.
