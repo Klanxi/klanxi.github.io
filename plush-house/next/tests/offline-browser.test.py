@@ -46,7 +46,7 @@ try:
         page.locator("#objects [data-group='gardenPlants']").click()
         page.locator("#actions [data-id='grow']").click()
         page.locator("#objects [data-group='gardenPlants']").click()
-        check(page.evaluate("(k)=>JSON.parse(localStorage.getItem(k)).plant",key)==2,"offline interaction works")
+        check(page.evaluate("(k)=>JSON.parse(localStorage.getItem(k)).plant",key)==3,"offline interaction works: one watering makes berries ripe")
         for room in ("food","bath","play","sleep","garden"):
             page.locator(f"#nav [data-id='{room}']").click()
             check(page.locator("#art .scene-backdrop").evaluate("(im)=>im.decode().then(()=>im.naturalWidth>0)"),"offline backdrop "+room)
