@@ -1,0 +1,43 @@
+name: Plush House Stage 10 five-room QA
+on:
+  push:
+    branches: ['plush-house/stage10-five-rooms',main]
+    paths: ['plush-house/next/**','.github/workflows/plush-house-stage10-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Component and state tests
+        run: |
+          set -e
+          for test in plush-house/next/tests/*.test.cjs; do node "$test"; done
+          node -e "require('./plush-house/next/voice-pack.js');if(Object.values(PLUSH_VOICE_PACK).flatMap(Object.values).flat().length!==639)throw Error('missing voice clips')"
+      - name: Install Chromium
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Desktop and mobile browser tests
+        env:
+          PLUSH_SCREENSHOTS: qa-screens
+        run: |
+          python plush-house/next/tests/browser.test.py
+          python plush-house/next/tests/touch-stage10.test.py
+          python plush-house/next/tests/offline-browser.test.py
+          PLUSH_ROOT="$GITHUB_WORKSPACE/plush-house" python plush-house/next/tests/release-voice.test.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: plush-house-stage10-screens
+          path: qa-screens/
+          if-no-files-found: warn
