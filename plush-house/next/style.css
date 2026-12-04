@@ -247,3 +247,59 @@ dialog{width:min(640px,94vw);max-height:85dvh;overflow:auto;border:4px solid whi
 @media(max-width:600px){.living-house .room{height:clamp(450px,60dvh,550px)}.living-house #viewport{inset:35% 0 12px}.living-house .room[data-room="bath"] #viewport,.living-house .room[data-room="sleep"] #viewport{inset:13% 0 12px}.living-house #objects .living-object strong{font-size:10px}.living-house #objects[data-party]:not([data-party="1"]) .living-item{display:none}.living-house #actions,.living-house .room[data-room="bath"]~#actions{grid-template-columns:repeat(auto-fit,minmax(53px,1fr));gap:4px}.living-house #actions button,.living-house .room[data-room="bath"]~#actions button{min-height:52px}.living-house #actions .tool-picture,.living-house .room[data-room="bath"]~#actions .tool-picture{width:34px;height:29px}.living-house #actions strong,.living-house .room[data-room="bath"]~#actions strong{font-size:10px}}
 @media(max-height:550px) and (orientation:landscape){.living-house .room{height:clamp(375px,80dvh,440px)}.living-house #viewport{inset:32% 0 10px}.living-house .room[data-room="bath"] #viewport,.living-house .room[data-room="sleep"] #viewport{inset:12% 0 10px}.living-house #actions button{min-height:48px}}
 @media(prefers-reduced-motion:reduce){.living-house .living-rain i{animation:none;top:35%;opacity:.65;height:40%}.living-house .living-duck,.living-house .living-ball,.living-house .living-cover-fx .bed-cover{animation:none}}
+
+/* 11.1: floor-aligned side furniture, foreground friends, responsive play area. */
+.living-house #objects{z-index:1}
+.living-house #objects .living-object,.living-house #objects .living-item{top:auto;bottom:calc(100% - var(--y) - var(--h))}
+.living-house #objects .living-object{z-index:1}
+.living-house #objects .living-item{z-index:2}
+.living-house #objects .living-object strong{bottom:0;transform:translateX(-50%);z-index:3;box-shadow:0 1px 2px #694a5626}
+.living-house #objects .living-object[data-asset="cupboard"] strong{bottom:7%}
+.living-house #objects .living-object[data-asset="swing"] img{transform-origin:50% 5%}
+.living-house #objects[data-plant="0"] .living-object[data-group="gardenPlants"] img{clip-path:none}
+.living-house #objects[data-plant="0"] .living-object[data-group="gardenPlants"]:before{content:none}
+.living-house #objects .living-item[data-asset="slide"]{z-index:1}
+.living-house #viewport{inset:30% 23% 14px}
+.living-house .room[data-room="bath"] #viewport,.living-house .room[data-room="sleep"] #viewport{inset:12% 20% 14px}
+.living-house .pet-target:before{background:#61484a32;filter:blur(5px)}
+.living-house .living-shower{top:-31px;width:74%;height:29%;max-height:104px}
+.living-house .living-rain{inset:9% 10% 7%}
+.living-house .living-bathing .sprite{scale:.86;translate:0 -3%}
+.living-house .pet-tub{inset:61% -10% 0}
+.living-house .pet:not(:only-child) .pet-tub{inset-inline:0}
+.living-house .tub-front{height:13%;left:0;right:0}
+.living-house .pet:only-child .tub-front{left:-10%;right:-10%}
+.living-house .living-bathing.wet .original{filter:brightness(.93) saturate(1.08) drop-shadow(0 4px 3px #624b5333)}
+.living-house .living-riding{visibility:hidden}
+.living-house .living-ride-ghost{position:absolute;z-index:7;pointer-events:none;transform-origin:50% 100%}
+.living-house .living-ride-ghost .sprite{animation:none;transform:none;scale:1;translate:none;rotate:none}
+@media(min-width:601px) and (max-width:850px){
+ .living-house #viewport{inset-inline:20%}
+ .living-house .room[data-room="bath"] #viewport,.living-house .room[data-room="sleep"] #viewport{inset-inline:17%}
+}
+@media(max-width:600px){
+ .living-house .room{height:clamp(470px,67dvh,580px)}
+ .living-house #objects{z-index:4;display:grid;inset:46px 5px auto;width:auto;height:28%;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;align-items:stretch}
+ .living-house .room[data-room="food"] #objects,.living-house .room[data-room="garden"] #objects{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .living-house .room[data-room="sleep"] #objects{grid-template-columns:repeat(2,minmax(0,1fr));width:60%;left:20%}
+ .living-house #objects .living-object,.living-house #objects .living-item{position:relative;inset:auto;width:100%;height:100%;min-width:0;min-height:44px}
+ .living-house #objects .living-object .furniture-picture,.living-house #objects .living-item-picture{height:calc(100% - 14px)}
+ .living-house #objects .living-object strong{font-size:10px;bottom:0;padding:2px 4px}
+ .living-house #objects .living-item{display:none}
+ .living-house .room[data-room="garden"] #objects .living-item[data-asset="slide"]:not([hidden]){display:flex}
+ .living-house .room[data-room="garden"] #objects .living-item[data-asset="slide"] img{height:100%}
+ .living-house #viewport,.living-house .room[data-room="bath"] #viewport,.living-house .room[data-room="sleep"] #viewport{inset:40% 0 12px}
+ .living-house .living-shower{top:-22px;max-height:76px}
+ .living-house .pet-target{overflow:visible}
+ .living-house #stage{padding-inline:16px}
+}
+@media(max-height:550px) and (orientation:landscape) and (min-width:601px){
+ .living-house .room{height:clamp(375px,82dvh,455px)}
+ .living-house #viewport{inset:27% 22% 10px}
+ .living-house .room[data-room="bath"] #viewport,.living-house .room[data-room="sleep"] #viewport{inset:10% 19% 10px}
+}
+
+/* Override the older classic bath rule only in Living House. */
+.living-house .room[data-room="bath"] #objects{display:block}
+.living-house #objects .living-item[data-asset="sand"]{z-index:2}
+@media(max-width:600px){.living-house .room[data-room="bath"] #objects{display:grid}}
