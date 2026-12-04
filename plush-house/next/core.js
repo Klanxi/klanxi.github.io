@@ -56,11 +56,11 @@ globalThis.PlushCore=(function createCore(){
       case"water":if(!c.wet){c.washed=false;c.cleanliness=0}c.wet=true;return ok("water");
       case"soap":case"bubble":if(!c.wet&&!s.bathLevel&&!s.tap)return deny("needWater");if(!c.wet)c.cleanliness=0;c.wet=true;c.foam=Math.min(3,c.foam+1);c.cleanliness=Math.min(3,c.cleanliness+1);c.clean=false;c.washed=false;return ok(id);
       case"rinse":if(!c.wet)c.cleanliness=0;c.wet=true;c.cleanliness=Math.min(3,c.cleanliness+1);c.foam=0;c.clean=c.cleanliness===3;c.washed=c.cleanliness>0;return ok(c.clean?"rinsed":"rinse");
-      case"dry":if(!c.wet)return deny("alreadyDry");c.foam=0;c.wet=false;c.clean=c.cleanliness===3;add(1,c.cleanliness?25:5);c.washed=false;star();return ok("dry");
+      case"dry":if(!c.wet)return deny("alreadyDry");if(c.foam)return deny("needRinse");c.foam=0;c.wet=false;c.clean=c.cleanliness===3;add(1,c.cleanliness?25:5);c.washed=false;star();return ok("dry");
       case"brush":if(c.wet||c.foam)return deny(c.foam?"needRinse":"needDry");add(1,8);return ok("brush");
       case"bed":if(c.asleep)return deny("sleeping");if(c.foam)return deny("needRinse");if(c.wet)return deny("needDry");c.asleep=true;c.covered=false;c.restReward=false;add(3,12);return ok("bed");
       case"cover":if(!c.asleep)return deny("needBed");c.covered=!c.covered;if(c.covered&&!c.restReward){star();c.restReward=true}return ok(c.covered?"cover":"uncover");
-      case"wake":if(!c.asleep)return deny("awake");c.asleep=false;c.covered=false;c.restReward=false;s.dark=false;add(3,10);s.meals[i]=0;s.drinks[i]=0;return ok("wake");
+      case"wake":if(!c.asleep)return deny("awake");c.asleep=false;c.covered=false;c.restReward=false;if(!s.party.some(j=>s.care[j].asleep))s.dark=false;add(3,10);s.meals[i]=0;s.drinks[i]=0;return ok("wake");
       case"light":s.dark=!s.dark;return ok("light");
       case"story":return ok("story");
       case"bedStyle":if(c.asleep)return deny("sleeping");s.beds[i]=(s.beds[i]+1)%4;return ok("bedStyle");
