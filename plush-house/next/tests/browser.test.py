@@ -14,7 +14,7 @@ if not inject:
   def log_message(self,*args): pass
  server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Handler,directory=str(p)))
  threading.Thread(target=server.serve_forever,daemon=True).start()
- url=f'http://127.0.0.1:{server.server_port}/next/index.html'
+ url=f'http://127.0.0.1:{server.server_port}/next/index.html?classic=1'
 def check(v,m):
  global checks
  assert v,m
