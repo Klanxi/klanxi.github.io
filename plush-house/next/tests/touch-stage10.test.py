@@ -20,13 +20,18 @@ try:
         page=ctx.new_page()
         errors=[]
         page.on("pageerror",lambda e:errors.append(str(e)))
+        page.add_init_script("""window.tapTrace=[];for(const type of ["pointerdown","pointerup","pointercancel","touchstart","touchend","click"])document.addEventListener(type,e=>{window.tapTrace.push({type,target:e.target.closest?.("button")?.dataset.id||e.target.id||e.target.tagName,detail:e.detail,pointer:e.pointerType,x:e.clientX,y:e.clientY});if(window.tapTrace.length>40)window.tapTrace.shift()},true)""")
         page.goto(url)
         page.wait_for_selector(".pet-target")
         def state():return page.evaluate("(k)=>JSON.parse(localStorage.getItem(k))",key)
         def tool(id):return page.locator(f'#actions [data-id="{id}"]')
         def room(id):
             page.locator(f'#nav [data-id="{id}"]').tap()
-            page.wait_for_function("(id)=>document.querySelector('.room').dataset.room===id",arg=id,timeout=4000)
+            try:
+                page.wait_for_function("(id)=>document.querySelector('.room').dataset.room===id",arg=id,timeout=4000)
+            except Exception:
+                print(json.dumps({"target":id,"actual":state()["room"],"trace":page.evaluate("tapTrace"),"errors":errors},ensure_ascii=False),flush=True)
+                raise
         def pet():return page.locator(".pet-target").first
         def drag(a,b):
             a.scroll_into_view_if_needed()
