@@ -1,0 +1,9 @@
+'use strict';
+const assert=require('node:assert/strict');require('../games.js');require('../core.js');require('../rooms.js');for(const k of ['food','bath','play','sleep','garden'])require('../living-'+k+'.js');require('../living.js');
+const L=PlushLiving,C=PlushCore,R=PlushRooms;let checks=0;const check=(v,m)=>{assert(v,m);checks++};
+for(const room of C.rooms){const assets=PlushLivingAssets[room];check(Object.keys(assets).length===12,room+' asset count');for(const [key,value] of Object.entries(assets)){check(value.startsWith('data:image/webp;base64,'),room+'/'+key);const b=Buffer.from(value.split(',')[1],'base64');check(b.toString('ascii',0,4)==='RIFF'&&b.toString('ascii',8,12)==='WEBP'&&b.length===b.readUInt32LE(4)+8,room+'/'+key+' valid RIFF');}
+ check(L.backdrop(room,false)!==L.backdrop(room,true),room+' responsive art');
+ for(const [group,id,x,y,w,h] of L.slots[room]){check(!!assets[id],room+'/'+id+' furniture');check(x>=0&&y>=0&&x+w<=100&&y+h<=100,'bounds');const quick=L.actions(room,group);check(quick.length>0&&quick.length<=6,'quick actions');for(const a of quick)check(C.actionFor(room,a)||['gameHub','matchGame','draw','piano'].includes(a),room+' action '+a);}
+}
+for(let i=0;i<C.N;i++){L.reset();check(L.shower(i)&&L.isShower(i),'shower on');check(!L.shower(i)&&!L.isShower(i),'shower off');L.shower(i);L.stopShower();check(!L.isShower(i),'stop');let s=C.normalize({room:'sleep',party:[i],active:i,care:Array.from({length:C.N},()=>({asleep:true,covered:true})),styles:Array.from({length:C.N},()=>({shirt:1,hat:2}))});const style=JSON.stringify(s.styles);s=C.reduce(s,{type:'room',room:'play',wake:true}).state;check(!s.care[i].asleep&&!s.care[i].covered&&!s.dark,'wake on move');check(style===JSON.stringify(s.styles),'preserve outfit')}
+console.log(JSON.stringify({checks,assets:60,pets:C.N,status:'pass'}));
