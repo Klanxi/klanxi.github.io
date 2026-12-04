@@ -1,11 +1,11 @@
 {
-  "release": "stage9-rc-bath-92",
+  "release": "stage10-five-rooms-100",
   "voiceClips": 639,
   "shellResources": 27,
   "baseTestedRelease": "stage9-rc-697bdf6c66a25d9f",
   "baseTestedSource": "3613ec38ca12aa3c1fb7f8b8c230c098c549ea04",
-  "hotfix": "Automatic bath wake, outfit hidden only in tub, wider bath, compact controls",
-  "qaStatus": "core regression passed; browser validation pending",
+  "hotfix": "Five-room state machine, explicit tap/drag, cross-tab revisions, responsive controls",
+  "qaStatus": "component and browser checks pending",
   "baseVoiceSHA256": "ce2420b4adc2672ecd0d8eb97205ecc5363efc27d38210e258323ec64c9ff3c9",
-  "hotfixEntry": "bath-92.html"
+  "hotfixEntry": "rooms-100.html"
 }
