@@ -87,6 +87,7 @@ globalThis.PlushLiving=(function(){
   let swingMotion=null;if(event==="swing")swingMotion=target.querySelector("img")?.animate([{transform:"rotate(0)"},{transform:"rotate(-7deg)"},{transform:"rotate(7deg)"},{transform:"rotate(-5deg)"},{transform:"rotate(0)"}],{duration,transformOrigin:"50% 5%",easing:"ease-in-out"});
   ride={ghost,sprite,motion,swingMotion,timer:setTimeout(finishRide,duration+30)};
  }
+ function sleepScale(size){const r=size[0]/size[1],s=Math.sin(87*Math.PI/180),c=Math.cos(87*Math.PI/180);return Math.min(.68,.94*r/(s+r*c),.44/(r*s+c))}
  function foam(layer,level,i){
   const group=document.createElement("span");group.className="living-foam";group.setAttribute("aria-hidden","true");
   const start=(globalThis.PlushCore?.sizes?.[i]?.[1]||369)<350?61:65;
@@ -108,5 +109,5 @@ globalThis.PlushLiving=(function(){
   if(event==="ball"){const b=document.createElement("span");b.className="living-ball";b.setAttribute("aria-hidden","true");card.querySelector(".pet-target").append(b);setTimeout(()=>b.remove(),1050)}
   if(["cover","uncover"].includes(event)){const n=card.querySelector(".pet-target");n.classList.remove("living-"+event+"-fx");void n.offsetWidth;n.classList.add("living-"+event+"-fx");setTimeout(()=>n.classList.remove("living-"+event+"-fx"),700)}
  }
- return {asset,backdrop,tool,actions,renderObjects,makePet,syncPet,reset,shower,stopShower,isShower:i=>showerPet===i,duck,animate,foam,slots,defaults};
+ return {asset,backdrop,tool,actions,renderObjects,makePet,syncPet,reset,shower,stopShower,isShower:i=>showerPet===i,duck,animate,foam,sleepScale,slots,defaults};
 })();
