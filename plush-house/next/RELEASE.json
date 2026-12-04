@@ -5,8 +5,11 @@
   "baseTestedRelease": "stage9-rc-697bdf6c66a25d9f",
   "baseTestedSource": "3613ec38ca12aa3c1fb7f8b8c230c098c549ea04",
   "hotfix": "Generated five-room living scenes, direct touch/drag, shower, layered bedding, mini-games",
-  "qaStatus": "Stage 11 browser QA pending",
+  "qaStatus": "passed",
   "baseVoiceSHA256": "ce2420b4adc2672ecd0d8eb97205ecc5363efc27d38210e258323ec64c9ff3c9",
   "hotfixEntry": "living-110.html",
-  "generatedAssets": 60
+  "generatedAssets": 60,
+  "testedCommit": "076c36a8e864d597b53b86e7440bb2cf62c7d3f2",
+  "qaRun": 47328797066,
+  "assetFormat": "WebP embedded; 5 landscape, 5 portrait backgrounds, 50 transparent furniture/tool sprites"
 }
