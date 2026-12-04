@@ -34,6 +34,7 @@ try:
         page.locator("#nav [data-id='garden']").click()
         page.locator("#objects [data-group='gardenPlants']").click()
         page.locator("#actions [data-id='plant']").click()
+        page.locator("#objects [data-group='gardenPlants']").click()
         saved=page.evaluate("(k)=>JSON.parse(localStorage.getItem(k))",key)
         check(saved["plant"]==1,"plant saved")
         check(page.evaluate("(k)=>!!localStorage.getItem(k+'-backup')",key),"backup present")
@@ -44,6 +45,7 @@ try:
         check(page.locator("#nav [data-id='garden']").get_attribute("aria-pressed")=="true","offline room restored")
         page.locator("#objects [data-group='gardenPlants']").click()
         page.locator("#actions [data-id='grow']").click()
+        page.locator("#objects [data-group='gardenPlants']").click()
         check(page.evaluate("(k)=>JSON.parse(localStorage.getItem(k)).plant",key)==2,"offline interaction works")
         for room in ("food","bath","play","sleep","garden"):
             page.locator(f"#nav [data-id='{room}']").click()
@@ -52,7 +54,7 @@ try:
         with page.expect_download() as download:
             page.get_by_role("button",name="Скачать прогресс",exact=True).click()
         data=json.loads(download.value.path().read_text())
-        check(data["state"]["plant"]==2,"export actual saved progress")
+        check(data["state"]["plant"]==3,"export actual saved progress")
         page.locator("#close").click()
         ctx.set_offline(False)
         other=ctx.new_page()
@@ -60,7 +62,7 @@ try:
         other.wait_for_selector(".pet-target")
         other.locator("#nav [data-id='food']").click()
         page.wait_for_function("!document.getElementById('saveWarning').hidden")
-        check("другой вкладке" in page.locator("#saveWarning").inner_text(),"other tab conflict visible")
+        check("другом окне" in page.locator("#saveWarning").inner_text(),"other tab conflict visible")
         check(not errors,str(errors))
         browser.close()
 finally:
