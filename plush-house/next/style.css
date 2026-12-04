@@ -303,3 +303,61 @@ dialog{width:min(640px,94vw);max-height:85dvh;overflow:auto;border:4px solid whi
 .living-house .room[data-room="bath"] #objects{display:block}
 .living-house #objects .living-item[data-asset="sand"]{z-index:2}
 @media(max-width:600px){.living-house .room[data-room="bath"] #objects{display:grid}}
+
+/* 11.2 — coherent sleep and bathing states; override classic room styling. */
+.living-house .room[data-room="sleep"] #objects .room-object.living-object,
+.living-house .room[data-room="sleep"] #objects .room-object.living-object[data-group="night"][aria-pressed]{
+ background:transparent;border:0;box-shadow:none
+}
+.living-house .room[data-room="sleep"].dark:not(.fallback-art) #art{filter:brightness(.65) saturate(.83)}
+.living-house .room[data-room="sleep"].dark:after{background:radial-gradient(ellipse at 87% 49%,#ffe2a51c 0%,transparent 36%),linear-gradient(180deg,#34355e36,#53507b18);z-index:1;pointer-events:none}
+.living-house .room[data-room="sleep"].dark #objects .living-object[data-group="night"] img{filter:brightness(1.03) drop-shadow(0 0 14px #ffe1a97a)}
+.living-house .room[data-room="sleep"].dark #stage .original{filter:brightness(.86) saturate(.89) drop-shadow(0 4px 4px #33283d42)}
+.living-house .pet.in-bedroom .sprite{transform-origin:50% 50%;translate:0 0;rotate:0deg;scale:1;transition:translate .55s ease,rotate .55s ease,scale .55s ease}
+.living-house .pet.in-bedroom.sleeping .sprite{inset:0;translate:0 25%;rotate:-87deg;scale:var(--sleep-scale,.58);transform-origin:50% 50%;animation:none;transform:none;filter:none}
+.living-house .pet.in-bedroom .pet-bed{inset:52% -4% 0}
+.living-house .pet.in-bedroom .bed-headboard{inset:0 65% 22% -2%;background-size:100% auto;background-position:center bottom}
+.living-house .room[data-room="sleep"] .pet.in-bedroom .bed-mattress{inset:39% 0 3%;border:2px solid #f7e5dc;border-radius:22% 27% 23% 23%/35% 35% 24% 24%;background:linear-gradient(160deg,#fff9ed,#f4dfd8 55%,#e5c4c4);box-shadow:0 5px 0 #d8b3b6,0 7px 6px #533a4633}
+.living-house .pet.in-bedroom .bed-pillow{top:33%;left:2%;width:43%;height:40%;rotate:-7deg;border:1px solid #fffdf8;border-radius:35%;background:linear-gradient(155deg,#fff9f0,#f1d7d2);box-shadow:inset 0 -4px 6px #a17d8920,0 2px 4px #9d718326}
+.living-house .pet.in-bedroom .bed-front{bottom:0;height:7%;left:-3%;right:-3%;border-radius:16% 16% 27% 27%/35% 35% 50% 50%;background:linear-gradient(180deg,#fff3e8,#e6bcbf 60%,#ca9ca8);border:1px solid #fbe8e2;box-shadow:0 4px 3px #67405226}
+.living-house .pet.in-bedroom.sleeping .bed-cover .blanket{left:50%;width:52%;height:26%;bottom:8%;border:2px solid #fff6ee;border-radius:24% 29% 19% 16%/25% 32% 30% 23%;background-image:radial-gradient(circle,#fff5df 1.4px,transparent 2px),linear-gradient(160deg,#ffffff35,#62528a22 70%,#49346737);background-size:15px 15px,100% 100%;box-shadow:inset 5px 0 0 #fff3,inset 0 -8px 10px #61467728,0 4px 5px #70556933}
+.living-house .pet.in-bedroom.sleeping .bed-cover .blanket:before{content:"";position:absolute;left:-3px;top:4%;bottom:4%;width:15%;border-radius:30% 20% 20% 30%;background:linear-gradient(90deg,#fff1f1aa,#fff2);box-shadow:2px 0 3px #6a51782b}
+.living-house .living-sleep-z{position:absolute;left:9%;bottom:42%;font-size:clamp(14px,2.2vw,23px);color:#8f7dbd;text-shadow:0 1px 0 #fff9;font-weight:800;letter-spacing:.15em;pointer-events:none;z-index:4;animation:living-sleep-z 3.2s ease-in-out infinite}
+.living-house .living-sleep-z[hidden]{display:none}
+@keyframes living-sleep-z{0%,100%{opacity:.7;transform:translateY(0)}50%{opacity:1;transform:translateY(-7px)}}
+.living-house .pet.in-bedroom.sleeping .rig-asleep .rig-blink{opacity:1!important;animation:none!important}
+.living-house .room[data-room="sleep"] .pet.in-bedroom .bed-headboard{inset:0 65% 22% -2%;background-size:100% auto;background-position:center bottom}
+.living-house .room[data-room="bath"] .pet-tub{inset:78% -4% 0}
+.living-house .room[data-room="bath"] .pet:only-child .pet-tub{inset-inline:-9%}
+.living-house .room[data-room="bath"] .tub-back{inset:0;border:2px solid #fff9f3;border-radius:50% 50% 25% 25%/36% 36% 45% 45%;background:radial-gradient(ellipse at 50% 42%,#cfe4e6,#eaf5f3 65%,#d0d9da 75%);box-shadow:0 5px 8px #6f879a26,inset 0 0 0 5px #fff8}
+.living-house .room[data-room="bath"] .tub-back:after{content:"";position:absolute;right:12%;bottom:17%;width:12%;aspect-ratio:1;border-radius:50%;background:repeating-linear-gradient(90deg,#899cae88 0 2px,#d7e5e9 2px 4px);border:2px solid #f7f9f8}
+.living-house .room[data-room="bath"] .tub-front{height:6%;bottom:0;left:-4%;right:-4%;border-radius:12% 12% 43% 43%/40% 40% 80% 80%;background:linear-gradient(180deg,#fff9f6,#d8e5e8);border:1px solid #f8fcff;box-shadow:0 3px 4px #66858c30}
+.living-house .room[data-room="bath"] .pet:only-child .tub-front{left:-9%;right:-9%}
+.living-house .living-bathing .sprite{scale:.92;translate:0 -3%;transform-origin:50% 100%}
+.living-house .living-shower{top:-55px;width:76%;height:29%;max-height:104px}
+.living-house .living-rain{inset:-6% 9% 5%;z-index:4}
+.living-house .living-rain i{width:clamp(2px,1%,5px);height:15%;background:linear-gradient(180deg,#ffffff00,#e8fbffb0 35%,#83d5f3af 86%,#f1fdff44)}
+.living-house .living-foam{position:absolute;inset:0;pointer-events:none}
+.living-house .living-foam i{position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid #fff9;border-radius:50%;background:radial-gradient(circle at 26% 23%,#fff 0 9%,#fff9 12% 20%,transparent 23%),radial-gradient(circle at 70% 72%,#d4c5f64a,transparent 50%),radial-gradient(circle at 45% 40%,#fff5,#d1f2f299 68%,#8fcae292 100%);box-shadow:inset 0 1px 2px #fff7,0 1px 2px #789ab533;animation:living-foam-bob 2.5s ease-in-out infinite;animation-delay:var(--delay)}
+@keyframes living-foam-bob{50%{transform:translate(-50%,calc(-50% - 2px)) scale(1.05)}}
+.living-house .living-care-tool{position:absolute;z-index:6;pointer-events:none;object-fit:contain;filter:drop-shadow(0 3px 3px #543d5d33);width:40%;height:30%;left:30%;top:59%;animation:living-towel .88s ease-in-out both}
+.living-house .living-care-tool.is-comb{width:44%;height:22%;left:26%;top:14%;animation:living-comb .88s ease-in-out both}
+.living-house .living-care-tool.is-soap{width:25%;height:25%;left:58%;top:57%;animation:living-soap .88s ease-in-out both}
+@keyframes living-towel{0%{opacity:0;transform:translateX(-55%) rotate(-16deg)}15%,80%{opacity:1}35%{transform:translateX(35%) rotate(11deg)}65%{transform:translateX(-28%) rotate(-9deg)}100%{opacity:0;transform:translateX(35%)}}
+@keyframes living-comb{0%{opacity:0;transform:translate(-50%,-12%) rotate(-25deg)}20%,80%{opacity:1}45%{transform:translate(40%,20%) rotate(18deg)}75%{transform:translate(-25%,10%) rotate(-12deg)}100%{opacity:0;transform:translate(40%,25%)}}
+@keyframes living-soap{0%{opacity:0;transform:translate(40%,-25%) rotate(-20deg)}20%,80%{opacity:1}55%{transform:translate(-45%,12%) rotate(-35deg)}100%{opacity:0;transform:translate(45%,-25%)}}
+@media(min-width:601px){
+ .living-house .room[data-room="bath"] #objects .living-item[data-asset="shampoo"]{left:4%;bottom:65%;width:8%;height:11%}
+ .living-house .room[data-room="bath"] #objects .living-item[data-asset="sponge"]{left:4%;bottom:54%;width:9%;height:10%}
+ .living-house .room[data-room="bath"] #objects .living-item[data-asset="shampoo"] img,.living-house .room[data-room="bath"] #objects .living-item[data-asset="sponge"] img{opacity:0}
+}
+@media(max-width:600px){
+ .living-house .living-shower{top:-35px;max-height:76px}
+ .living-house .pet.in-bedroom .pet-bed{inset-inline:0}
+ .living-house .pet.in-bedroom.sleeping .bed-cover .blanket{width:50%}
+}
+@media(prefers-reduced-motion:reduce){
+ .living-house .pet.in-bedroom .sprite{transition:none}
+ .living-house .living-sleep-z,.living-house .living-foam i,.living-house .living-care-tool{animation:none}
+ .living-house .pet.in-bedroom.sleeping .rig-asleep .rig-blink{opacity:1!important}
+}
