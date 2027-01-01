@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://klanxi.github.io/sitemap.xml

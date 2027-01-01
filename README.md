@@ -1,17 +1,64 @@
 # Klanxi Games
-Official games website. Business products on klanxi.com are separate.
 
-## Publishing
-Settings → Pages → Deploy from a branch → main → / (root). Enable HTTPS. No build dependencies.
-- Catalog: https://klanxi.github.io/
-- Nine: https://klanxi.github.io/game9/
-- Privacy (existing Google Play URL): https://klanxi.github.io/game9/game9.html
-- Support: https://klanxi.github.io/game9/support.html
-- AdMob: https://klanxi.github.io/app-ads.txt
+Сайт игр Klanxi: https://klanxi.github.io/
 
-Keep app-ads.txt and Google verification at root. Verify every URL is public and returns HTTP 200; app-ads.txt must be plain text. Set the developer website in the Google Play listing to https://klanxi.github.io/ and request AdMob recrawl.
+Обычный HTML, один файл стилей (`styles.css`) и один маленький скрипт (`site.js`). Сборки нет. Сторонних шрифтов, счётчиков и скриптов тоже нет, и добавлять их без правки политик нельзя.
 
-## Release privacy checklist
-Verify production SDKs and Firebase/AdMob settings including retention, sharing, consent and audience. Update Play Data safety, in-app privacy link, Android UMP and analytics consent where required, and iOS privacy declarations. Review policy against actual settings before each release.
+**Сайт публикуется сам при каждом пуше в `main`.** Работайте в отдельной ветке.
 
-The repository contains a `.nojekyll` marker and a permissive `robots.txt`. The publisher record and existing Google verification file are intentionally preserved.
+## Страницы
+
+| | English | Русский |
+|---|---|---|
+| Все игры | `/` | `/ru/` |
+| 9: Sum Number Puzzle | `/game9/` (другой репозиторий) | `/ru/game9/` |
+| No Blinker / Поворотник | `/no-blinker/` | `/ru/no-blinker/` |
+| Поддержка | `/support/` | `/ru/support/` |
+| Политики | `/privacy/` | `/ru/privacy/` |
+
+Страницу «не найдено» показывает `404.html`.
+
+## Важно: `/game9/` раздаёт другой репозиторий
+
+Всё, что открывается по адресу `/game9/…`, лежит в [Klanxi/game9](https://github.com/Klanxi/game9). Папка `game9/` в этом репозитории на сайте не видна: правки в ней ничего не меняют. Страницы из `Klanxi/game9` берут отсюда `styles.css`, картинки и иконку сайта, поэтому классы под заголовком «Классы страниц политики» в `styles.css` удалять нельзя.
+
+## Адреса, которые нельзя менять и удалять
+
+Они указаны в магазинах, AdMob или внутри игр и должны отвечать 200:
+
+- `/app-ads.txt`: обычный текст, одна строка Google
+- `/google3ce9862424a62ed8.html`: подтверждение Google
+- `/game9/`, `/game9/game9.html`, `/game9/game9-ru.html`, `/nine-support.html`
+- `/no-blinker/privacy.html`
+
+`/pets/` и `/plush-house/` тоже должны открываться. `.nojekyll` нужен, чтобы GitHub отдавал файлы как есть.
+
+## Как добавить игру
+
+Возьмём для примера адрес `new-game`.
+
+1. **Картинки** в `img/new-game/`, формат WebP:
+   - `icon.webp`, 192 × 192;
+   - `en-card.webp` и `ru-card.webp`, квадрат 800 × 800, кусок настоящей игры. Если на картинке нет слов, хватит одной `card.webp`;
+   - снимки для страницы игры, 540 × 960.
+2. **Карточка на главной.** В `index.html` и `ru/index.html` скопируйте блок от `<!-- ИГРА: … -->` до `<!-- /ИГРА: … -->` и поменяйте в нём название, текст, картинки и ссылки. Цвет карточки задаёт `--world`. Нужен тёмный: текст на нём всегда светлый.
+3. **Где скачать.** Игра уже в магазине: `<a class="button" href="…">Скачать в Google Play</a>`. Ещё нет: `<p class="soon">Скоро</p>`. Ссылки на закрытые тесты не ставить.
+4. **Страница игры.** Скопируйте `ru/game9/index.html` в `new-game/index.html` и `ru/new-game/index.html`. Поменяйте тексты и всё в `<head>`: заголовок, описание, `canonical`, три `hreflang`, `og:…`. Ссылка на другой язык стоит ещё и в меню.
+5. **Картинка предпросмотра** `img/og/new-game.jpg`, 1200 × 630.
+6. **Политика**: своя страница `new-game/privacy.html` и строка в `privacy/index.html` и `ru/privacy/index.html`.
+7. **Поддержка**: строка в `support/index.html` и `ru/support/index.html`. У строки `id="new-game"`, на него ведёт ссылка с карточки.
+8. **Карта сайта**: новые адреса в `sitemap.xml`.
+
+## Когда что-то меняется
+
+- «Поворотник» вышел в магазине: заменить «Скоро» / “Coming soon” на кнопку в `index.html`, `ru/index.html`, `no-blinker/index.html`, `ru/no-blinker/index.html` и убрать эти слова из описаний в `<head>`.
+- В «Поворотнике» появились реклама или покупки: сначала обновить `no-blinker/privacy.html`, затем строки «без рекламы и покупок» на обеих страницах игры и в обоих списках политик.
+- «9» вышла в App Store: добавить вторую кнопку рядом с первой.
+
+## Проверка перед публикацией
+
+- Открыть страницы на телефоне и компьютере, в светлой и тёмной теме.
+- После публикации проверить, что все адреса из списка выше отвечают 200, а `app-ads.txt` отдаётся обычным текстом.
+- Политики сверять с настоящими настройками игр, AdMob и анкетами магазинов перед каждым выпуском.
+
+Шрифт заголовков Roboto Condensed распространяется по лицензии OFL, её текст лежит в `fonts/LICENSE.txt`.
